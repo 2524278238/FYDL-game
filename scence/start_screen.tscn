@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://li78k45qgcfd"]
+
+[ext_resource type="Script" path="res://script/start_screen.gd" id="1_c7wkh"]
+[ext_resource type="Texture2D" uid="uid://bqxvxqxqxqxqx" path="res://assets/ui/plains_day.png" id="2_plains"]
+
+[node name="StartScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_c7wkh")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 647.0
+texture = ExtResource("2_plains")
+expand_mode = 1
+stretch_mode = 5

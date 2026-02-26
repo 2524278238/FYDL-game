@@ -1,0 +1,143 @@
+[gd_scene load_steps=2 format=3 uid="uid://kq02cb248blv"]
+
+[ext_resource type="Script" path="res://script/CharacterCreation.gd" id="1_g1oae"]
+
+[node name="CharacterCreation" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_g1oae")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "角色创建"
+
+[node name="GenderSelect" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/GenderSelect"]
+layout_mode = 2
+text = "性别："
+
+[node name="OptionButton" type="OptionButton" parent="CenterContainer/VBoxContainer/GenderSelect"]
+layout_mode = 2
+
+[node name="TalentLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "天赋点：10"
+
+[node name="AttrsVBox" type="VBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Str" type="HBoxContainer" parent="CenterContainer/VBoxContainer/AttrsVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/AttrsVBox/Str"]
+layout_mode = 2
+text = "膂力"
+
+[node name="StrSpin" type="SpinBox" parent="CenterContainer/VBoxContainer/AttrsVBox/Str"]
+layout_mode = 2
+max_value = 10.0
+
+[node name="Agi" type="HBoxContainer" parent="CenterContainer/VBoxContainer/AttrsVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/AttrsVBox/Agi"]
+layout_mode = 2
+text = "敏捷"
+
+[node name="AgiSpin" type="SpinBox" parent="CenterContainer/VBoxContainer/AttrsVBox/Agi"]
+layout_mode = 2
+max_value = 10.0
+
+[node name="Int" type="HBoxContainer" parent="CenterContainer/VBoxContainer/AttrsVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/AttrsVBox/Int"]
+layout_mode = 2
+text = "智慧"
+
+[node name="IntSpin" type="SpinBox" parent="CenterContainer/VBoxContainer/AttrsVBox/Int"]
+layout_mode = 2
+max_value = 10.0
+
+[node name="Sta" type="HBoxContainer" parent="CenterContainer/VBoxContainer/AttrsVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/AttrsVBox/Sta"]
+layout_mode = 2
+text = "根骨"
+
+[node name="StaSpin" type="SpinBox" parent="CenterContainer/VBoxContainer/AttrsVBox/Sta"]
+layout_mode = 2
+max_value = 10.0
+
+[node name="Cha" type="HBoxContainer" parent="CenterContainer/VBoxContainer/AttrsVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/AttrsVBox/Cha"]
+layout_mode = 2
+text = "魅力"
+
+[node name="ChaSpin" type="SpinBox" parent="CenterContainer/VBoxContainer/AttrsVBox/Cha"]
+layout_mode = 2
+max_value = 10.0
+
+[node name="TraitLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "特质点：5"
+
+[node name="TraitsVBox" type="VBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Brave" type="HBoxContainer" parent="CenterContainer/VBoxContainer/TraitsVBox"]
+layout_mode = 2
+
+[node name="BraveCB" type="CheckBox" parent="CenterContainer/VBoxContainer/TraitsVBox/Brave"]
+layout_mode = 2
+text = "勇敢"
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/TraitsVBox/Brave"]
+layout_mode = 2
+text = "消耗1点"
+
+[node name="Smart" type="HBoxContainer" parent="CenterContainer/VBoxContainer/TraitsVBox"]
+layout_mode = 2
+
+[node name="SmartCB" type="CheckBox" parent="CenterContainer/VBoxContainer/TraitsVBox/Smart"]
+layout_mode = 2
+text = "聪慧"
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/TraitsVBox/Smart"]
+layout_mode = 2
+text = "消耗2点"
+
+[node name="Cunning" type="HBoxContainer" parent="CenterContainer/VBoxContainer/TraitsVBox"]
+layout_mode = 2
+
+[node name="CunningCB" type="CheckBox" parent="CenterContainer/VBoxContainer/TraitsVBox/Cunning"]
+layout_mode = 2
+text = "狡诈"
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/TraitsVBox/Cunning"]
+layout_mode = 2
+text = "消耗2点"
+
+[node name="Charming" type="HBoxContainer" parent="CenterContainer/VBoxContainer/TraitsVBox"]
+layout_mode = 2
+
+[node name="CharmingCB" type="CheckBox" parent="CenterContainer/VBoxContainer/TraitsVBox/Charming"]
+layout_mode = 2
+text = "富有魅力"
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/TraitsVBox/Charming"]
+layout_mode = 2
+text = "消耗1点"

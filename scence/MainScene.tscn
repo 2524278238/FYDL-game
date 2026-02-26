@@ -1,0 +1,1180 @@
+[gd_scene load_steps=120 format=3 uid="uid://dnx2ucba2k7im"]
+
+[ext_resource type="Script" path="res://scence/main_scene.gd" id="1_n3d08"]
+[ext_resource type="Texture2D" uid="uid://c8ipbsj20ccit" path="res://assets/tiles/0_Ground_LowSat.png" id="2_0jm6i"]
+[ext_resource type="PackedScene" uid="uid://b2lqbw1uxlpnn" path="res://scence/enemy.tscn" id="2_enemy"]
+[ext_resource type="Script" path="res://script/map.gd" id="3_fvjh4"]
+[ext_resource type="Script" path="res://script/player.gd" id="5_x3yb1"]
+[ext_resource type="Texture2D" uid="uid://1iioq325u8jx" path="res://assets/ui/UI_Sprite.png" id="15_udpan"]
+[ext_resource type="Script" path="res://script/inventory_window.gd" id="16_8qwym"]
+[ext_resource type="PackedScene" uid="uid://cwp5x3gtp760" path="res://scence/AttributeWindow.tscn" id="17_attr"]
+[ext_resource type="Texture2D" uid="uid://dwtwt2e0xw76m" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_01.png" id="18_down1"]
+[ext_resource type="PackedScene" uid="uid://1xvhbansodqa" path="res://scence/StatusBar.tscn" id="18_statusbar"]
+[ext_resource type="Texture2D" uid="uid://btsoljsu5sjo0" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_02.png" id="19_down2"]
+[ext_resource type="Texture2D" uid="uid://bfrctb5m6m7i5" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_03.png" id="20_down3"]
+[ext_resource type="Texture2D" uid="uid://b8jw7ujlwf4ed" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_04.png" id="21_down4"]
+[ext_resource type="Texture2D" uid="uid://burwdr1ekha4a" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_05.png" id="22_down5"]
+[ext_resource type="Texture2D" uid="uid://bklbkyk8mbtjc" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_06.png" id="23_down6"]
+[ext_resource type="Texture2D" uid="uid://dyxxd5k0nhgyy" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_07.png" id="24_down7"]
+[ext_resource type="Texture2D" uid="uid://jcu0bwrrrksj" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_08.png" id="25_down8"]
+[ext_resource type="Texture2D" uid="uid://ci54p3e5mee4n" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_09.png" id="26_down9"]
+[ext_resource type="Texture2D" uid="uid://c4bw6vywwj3ph" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_10.png" id="27_down10"]
+[ext_resource type="Texture2D" uid="uid://db7nnqdecclbn" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_11.png" id="28_down11"]
+[ext_resource type="Texture2D" uid="uid://dcyw6c64myyux" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_12.png" id="29_down12"]
+[ext_resource type="Texture2D" uid="uid://cblqmxgyy6emt" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_13.png" id="30_down13"]
+[ext_resource type="Texture2D" uid="uid://birq6pen8rf3w" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_14.png" id="31_down14"]
+[ext_resource type="Texture2D" uid="uid://6yptinea2hwf" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_15.png" id="32_down15"]
+[ext_resource type="Texture2D" uid="uid://68trahdwo5tu" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_16.png" id="33_down16"]
+[ext_resource type="Texture2D" uid="uid://ct7pmvv8sqxos" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_17.png" id="34_down17"]
+[ext_resource type="Texture2D" uid="uid://ufwgeg7l12q3" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_18.png" id="35_down18"]
+[ext_resource type="Texture2D" uid="uid://3h5iesbkbq2h" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_19.png" id="36_down19"]
+[ext_resource type="Texture2D" uid="uid://d32fdxspnt6hm" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_20.png" id="37_down20"]
+[ext_resource type="Texture2D" uid="uid://b18ceyxpc5rji" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_21.png" id="38_down21"]
+[ext_resource type="Texture2D" uid="uid://cc43p3onm2sjc" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_22.png" id="39_down22"]
+[ext_resource type="Texture2D" uid="uid://dwgcfagdrmpd5" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_23.png" id="40_down23"]
+[ext_resource type="Texture2D" uid="uid://4n1j78p2em5j" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_24.png" id="41_down24"]
+[ext_resource type="Texture2D" uid="uid://cq6rdnmjlbfeq" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_25.png" id="42_down25"]
+[ext_resource type="Texture2D" uid="uid://cxsiov0h2q04e" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_26.png" id="43_down26"]
+[ext_resource type="Texture2D" uid="uid://b1lsg235ndblj" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_01.png" id="44_up1"]
+[ext_resource type="Texture2D" uid="uid://c641vh50k824a" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_02.png" id="45_up2"]
+[ext_resource type="Texture2D" uid="uid://bvcfgl6nvut6u" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_03.png" id="46_up3"]
+[ext_resource type="Texture2D" uid="uid://crkhbly0yr6w2" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_04.png" id="47_up4"]
+[ext_resource type="Texture2D" uid="uid://bmn5n3t08k4t0" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_05.png" id="48_up5"]
+[ext_resource type="Texture2D" uid="uid://b01y0ri17mvyk" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_06.png" id="49_up6"]
+[ext_resource type="Texture2D" uid="uid://dib0qq35vme17" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_07.png" id="50_up7"]
+[ext_resource type="Texture2D" uid="uid://dgyjm6fwkncai" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_08.png" id="51_up8"]
+[ext_resource type="Texture2D" uid="uid://lri1tg0y6q1y" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_09.png" id="52_up9"]
+[ext_resource type="Texture2D" uid="uid://bb4sot3ug0ven" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_10.png" id="53_up10"]
+[ext_resource type="Texture2D" uid="uid://cijsul2lcrjhf" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_11.png" id="54_up11"]
+[ext_resource type="Texture2D" uid="uid://d0mscn3fe0ml3" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_12.png" id="55_up12"]
+[ext_resource type="Texture2D" uid="uid://dkwpl3s623qpy" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_13.png" id="56_up13"]
+[ext_resource type="Texture2D" uid="uid://dk3mq41doom86" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_14.png" id="57_up14"]
+[ext_resource type="Texture2D" uid="uid://ysmkbkwd65nw" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_15.png" id="58_up15"]
+[ext_resource type="Texture2D" uid="uid://bsbk7ryg030ns" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_16.png" id="59_up16"]
+[ext_resource type="Texture2D" uid="uid://uv8fy2ifrlo2" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_17.png" id="60_up17"]
+[ext_resource type="Texture2D" uid="uid://dthstc3tdwsl4" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_18.png" id="61_up18"]
+[ext_resource type="Texture2D" uid="uid://wvleyqrfd0ud" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_19.png" id="62_up19"]
+[ext_resource type="Texture2D" uid="uid://d2yqu340fdtan" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_20.png" id="63_up20"]
+[ext_resource type="Texture2D" uid="uid://c1bg13ewu6yvk" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_21.png" id="64_up21"]
+[ext_resource type="Texture2D" uid="uid://cp4stiarpifss" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_22.png" id="65_up22"]
+[ext_resource type="Texture2D" uid="uid://capa8j3li0e4v" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_23.png" id="66_up23"]
+[ext_resource type="Texture2D" uid="uid://dar1m73bktl7f" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_24.png" id="67_up24"]
+[ext_resource type="Texture2D" uid="uid://eontk4njjk2f" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_25.png" id="68_up25"]
+[ext_resource type="Texture2D" uid="uid://dfqw3eu411p73" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_26.png" id="69_up26"]
+[ext_resource type="Texture2D" uid="uid://d3dyc7shpgwg4" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_01.png" id="70_right1"]
+[ext_resource type="Texture2D" uid="uid://6g66uak74qxg" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_02.png" id="71_right2"]
+[ext_resource type="Texture2D" uid="uid://cp7ann30skbg6" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_03.png" id="72_right3"]
+[ext_resource type="Texture2D" uid="uid://bfl03f7guvq0f" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_04.png" id="73_right4"]
+[ext_resource type="Texture2D" uid="uid://c30dur4gk107x" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_05.png" id="74_right5"]
+[ext_resource type="Texture2D" uid="uid://c84erl5emsbyg" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_06.png" id="75_right6"]
+[ext_resource type="Texture2D" uid="uid://d3h8ey5t8k714" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_07.png" id="76_right7"]
+[ext_resource type="Texture2D" uid="uid://d1ytwyryittja" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_08.png" id="77_right8"]
+[ext_resource type="Texture2D" uid="uid://emcfbsu7l2tv" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_09.png" id="78_right9"]
+[ext_resource type="Texture2D" uid="uid://dgpt5b686iyld" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_10.png" id="79_right10"]
+[ext_resource type="Texture2D" uid="uid://cn0nd13armn2c" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_11.png" id="80_right11"]
+[ext_resource type="Texture2D" uid="uid://camrqt8bns1hi" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_12.png" id="81_right12"]
+[ext_resource type="Texture2D" uid="uid://b4o7pb2coob0m" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_13.png" id="82_right13"]
+[ext_resource type="Texture2D" uid="uid://dus4c83nibk2o" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_14.png" id="83_right14"]
+[ext_resource type="Texture2D" uid="uid://cpcbq1n0jm81f" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_15.png" id="84_right15"]
+[ext_resource type="Texture2D" uid="uid://dm558cpusxydq" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_16.png" id="85_right16"]
+[ext_resource type="Texture2D" uid="uid://badmnxmqunu7a" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_17.png" id="86_right17"]
+[ext_resource type="Texture2D" uid="uid://bs1n7atiwodu0" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_18.png" id="87_right18"]
+[ext_resource type="Texture2D" uid="uid://duejt0ncohgsw" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_19.png" id="88_right19"]
+[ext_resource type="Texture2D" uid="uid://bgtved3eo3h56" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_20.png" id="89_right20"]
+[ext_resource type="Texture2D" uid="uid://dvbyjrm8i3rc4" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_21.png" id="90_right21"]
+[ext_resource type="Texture2D" uid="uid://bqtx8u3h8pv4o" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_22.png" id="91_right22"]
+[ext_resource type="Texture2D" uid="uid://3ydxpks4gu4a" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_23.png" id="92_right23"]
+[ext_resource type="Texture2D" uid="uid://dpox01rmqweuo" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_24.png" id="93_right24"]
+[ext_resource type="Texture2D" uid="uid://b6iapj6ej821b" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_25.png" id="94_right25"]
+[ext_resource type="Texture2D" uid="uid://k8tx32otofbo" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_26.png" id="95_right26"]
+[ext_resource type="Texture2D" uid="uid://bka434npan3ix" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_01.png" id="96_left1"]
+[ext_resource type="Texture2D" uid="uid://c771kbmci5yfn" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_02.png" id="97_left2"]
+[ext_resource type="Texture2D" uid="uid://d3pet1we4wp4" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_03.png" id="98_left3"]
+[ext_resource type="Texture2D" uid="uid://b6hybnbghgbvc" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_04.png" id="99_left4"]
+[ext_resource type="Texture2D" uid="uid://ofixvfswuc63" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_05.png" id="100_left5"]
+[ext_resource type="Texture2D" uid="uid://kst40hnmvtqt" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_06.png" id="101_left6"]
+[ext_resource type="Texture2D" uid="uid://yi280b3wd6h4" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_07.png" id="102_left7"]
+[ext_resource type="Texture2D" uid="uid://r6fi05ud03sl" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_08.png" id="103_left8"]
+[ext_resource type="Texture2D" uid="uid://bdb7gvow208gb" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_09.png" id="104_left9"]
+[ext_resource type="Texture2D" uid="uid://wy78487wc4pp" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_10.png" id="105_left10"]
+[ext_resource type="Texture2D" uid="uid://cdbamu7dpmwfy" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_11.png" id="106_left11"]
+[ext_resource type="Texture2D" uid="uid://3w04wn7alcsd" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_12.png" id="107_left12"]
+[ext_resource type="Texture2D" uid="uid://bou0gmmwr1h67" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_13.png" id="108_left13"]
+[ext_resource type="Texture2D" uid="uid://bvhlaxsyolctm" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_14.png" id="109_left14"]
+[ext_resource type="Texture2D" uid="uid://dm4fakwt88tgc" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_15.png" id="110_left15"]
+[ext_resource type="Texture2D" uid="uid://bj4wvwect57t3" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_16.png" id="111_left16"]
+[ext_resource type="Texture2D" uid="uid://3647ck60oggy" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_17.png" id="112_left17"]
+[ext_resource type="Texture2D" uid="uid://dtxw4udujsc7g" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_18.png" id="113_left18"]
+[ext_resource type="Texture2D" uid="uid://bfgs7yholq8kp" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_19.png" id="114_left19"]
+[ext_resource type="Texture2D" uid="uid://d0ngkknl1redy" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_20.png" id="115_left20"]
+[ext_resource type="Texture2D" uid="uid://d0rlovwxcufgp" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_21.png" id="116_left21"]
+[ext_resource type="Texture2D" uid="uid://bjes16eye0g0u" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_22.png" id="117_left22"]
+[ext_resource type="Texture2D" uid="uid://cdnqxujqwtj7v" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_23.png" id="118_left23"]
+[ext_resource type="Texture2D" uid="uid://b17d6cj7541si" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_24.png" id="119_left24"]
+[ext_resource type="Texture2D" uid="uid://yaarhik0cvet" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_25.png" id="120_left25"]
+[ext_resource type="Texture2D" uid="uid://jr4pum113qn" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_26.png" id="121_left26"]
+[ext_resource type="PackedScene" uid="uid://bwp5x3gtp761" path="res://scence/EquipmentWindow.tscn" id="122_equipment"]
+[ext_resource type="PackedScene" uid="uid://b2r2spgi01wf3" path="res://scence/SkillWindow.tscn" id="123_skill"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qa2tt"]
+texture = ExtResource("2_0jm6i")
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+0:3/0 = 0
+0:4/0 = 0
+0:5/0 = 0
+0:6/0 = 0
+0:7/0 = 0
+0:8/0 = 0
+0:9/0 = 0
+0:10/0 = 0
+0:11/0 = 0
+0:12/0 = 0
+0:13/0 = 0
+0:14/0 = 0
+0:15/0 = 0
+0:16/0 = 0
+0:17/0 = 0
+0:18/0 = 0
+0:19/0 = 0
+0:20/0 = 0
+0:21/0 = 0
+0:22/0 = 0
+0:23/0 = 0
+0:24/0 = 0
+0:25/0 = 0
+1:0/0 = 0
+1:1/0 = 0
+1:2/0 = 0
+1:3/0 = 0
+1:4/0 = 0
+1:5/0 = 0
+1:6/0 = 0
+1:7/0 = 0
+1:8/0 = 0
+1:9/0 = 0
+1:10/0 = 0
+1:11/0 = 0
+1:12/0 = 0
+1:13/0 = 0
+1:14/0 = 0
+1:15/0 = 0
+1:16/0 = 0
+1:17/0 = 0
+1:18/0 = 0
+1:19/0 = 0
+1:20/0 = 0
+1:21/0 = 0
+1:22/0 = 0
+1:23/0 = 0
+1:24/0 = 0
+1:25/0 = 0
+2:0/0 = 0
+2:1/0 = 0
+2:2/0 = 0
+2:3/0 = 0
+2:4/0 = 0
+2:5/0 = 0
+2:6/0 = 0
+2:7/0 = 0
+2:8/0 = 0
+2:9/0 = 0
+2:10/0 = 0
+2:11/0 = 0
+2:12/0 = 0
+2:13/0 = 0
+2:14/0 = 0
+2:15/0 = 0
+2:16/0 = 0
+2:17/0 = 0
+2:18/0 = 0
+2:19/0 = 0
+2:20/0 = 0
+2:21/0 = 0
+2:22/0 = 0
+2:23/0 = 0
+2:24/0 = 0
+2:25/0 = 0
+3:0/0 = 0
+3:1/0 = 0
+3:2/0 = 0
+3:3/0 = 0
+3:4/0 = 0
+3:5/0 = 0
+3:6/0 = 0
+3:7/0 = 0
+3:8/0 = 0
+3:9/0 = 0
+3:10/0 = 0
+3:11/0 = 0
+3:12/0 = 0
+3:13/0 = 0
+3:14/0 = 0
+3:15/0 = 0
+3:16/0 = 0
+3:17/0 = 0
+3:18/0 = 0
+3:19/0 = 0
+3:20/0 = 0
+3:21/0 = 0
+3:22/0 = 0
+3:23/0 = 0
+3:24/0 = 0
+3:25/0 = 0
+4:0/0 = 0
+4:1/0 = 0
+4:2/0 = 0
+4:3/0 = 0
+4:4/0 = 0
+4:5/0 = 0
+4:6/0 = 0
+4:7/0 = 0
+4:8/0 = 0
+4:9/0 = 0
+4:10/0 = 0
+4:11/0 = 0
+4:12/0 = 0
+4:13/0 = 0
+4:14/0 = 0
+4:15/0 = 0
+4:16/0 = 0
+4:17/0 = 0
+4:18/0 = 0
+4:19/0 = 0
+4:20/0 = 0
+4:21/0 = 0
+4:22/0 = 0
+4:23/0 = 0
+4:24/0 = 0
+4:25/0 = 0
+5:0/0 = 0
+5:1/0 = 0
+5:2/0 = 0
+5:3/0 = 0
+5:4/0 = 0
+5:5/0 = 0
+5:6/0 = 0
+5:7/0 = 0
+5:8/0 = 0
+5:9/0 = 0
+5:10/0 = 0
+5:11/0 = 0
+5:12/0 = 0
+5:13/0 = 0
+5:14/0 = 0
+5:15/0 = 0
+5:16/0 = 0
+5:17/0 = 0
+5:18/0 = 0
+5:19/0 = 0
+5:20/0 = 0
+5:21/0 = 0
+5:22/0 = 0
+5:23/0 = 0
+5:24/0 = 0
+5:25/0 = 0
+6:0/0 = 0
+6:1/0 = 0
+6:2/0 = 0
+6:3/0 = 0
+6:4/0 = 0
+6:5/0 = 0
+6:6/0 = 0
+6:7/0 = 0
+6:8/0 = 0
+6:9/0 = 0
+6:10/0 = 0
+6:11/0 = 0
+6:12/0 = 0
+6:13/0 = 0
+6:14/0 = 0
+6:15/0 = 0
+6:16/0 = 0
+6:17/0 = 0
+6:18/0 = 0
+6:19/0 = 0
+6:20/0 = 0
+6:21/0 = 0
+6:22/0 = 0
+6:23/0 = 0
+6:24/0 = 0
+6:25/0 = 0
+7:0/0 = 0
+7:1/0 = 0
+7:2/0 = 0
+7:3/0 = 0
+7:4/0 = 0
+7:5/0 = 0
+7:6/0 = 0
+7:7/0 = 0
+7:8/0 = 0
+7:9/0 = 0
+7:10/0 = 0
+7:11/0 = 0
+7:12/0 = 0
+7:13/0 = 0
+7:14/0 = 0
+7:15/0 = 0
+7:16/0 = 0
+7:17/0 = 0
+7:18/0 = 0
+7:19/0 = 0
+7:20/0 = 0
+7:21/0 = 0
+7:22/0 = 0
+7:23/0 = 0
+7:24/0 = 0
+7:25/0 = 0
+8:0/0 = 0
+8:1/0 = 0
+8:2/0 = 0
+8:3/0 = 0
+8:4/0 = 0
+8:5/0 = 0
+8:6/0 = 0
+8:7/0 = 0
+8:8/0 = 0
+8:9/0 = 0
+8:10/0 = 0
+8:11/0 = 0
+8:12/0 = 0
+8:13/0 = 0
+8:14/0 = 0
+8:15/0 = 0
+8:16/0 = 0
+8:17/0 = 0
+8:18/0 = 0
+8:19/0 = 0
+8:20/0 = 0
+8:21/0 = 0
+8:22/0 = 0
+8:23/0 = 0
+8:24/0 = 0
+8:25/0 = 0
+9:0/0 = 0
+9:1/0 = 0
+9:2/0 = 0
+9:3/0 = 0
+9:4/0 = 0
+9:5/0 = 0
+9:6/0 = 0
+9:7/0 = 0
+9:8/0 = 0
+9:9/0 = 0
+9:10/0 = 0
+9:11/0 = 0
+9:12/0 = 0
+9:13/0 = 0
+9:14/0 = 0
+9:15/0 = 0
+9:16/0 = 0
+9:17/0 = 0
+9:18/0 = 0
+9:19/0 = 0
+9:20/0 = 0
+9:21/0 = 0
+9:22/0 = 0
+9:23/0 = 0
+9:24/0 = 0
+9:25/0 = 0
+10:0/0 = 0
+10:1/0 = 0
+10:2/0 = 0
+10:3/0 = 0
+10:4/0 = 0
+10:5/0 = 0
+10:6/0 = 0
+10:7/0 = 0
+10:8/0 = 0
+10:9/0 = 0
+10:10/0 = 0
+10:11/0 = 0
+10:12/0 = 0
+10:13/0 = 0
+10:14/0 = 0
+10:15/0 = 0
+10:16/0 = 0
+10:17/0 = 0
+10:18/0 = 0
+10:19/0 = 0
+10:20/0 = 0
+10:21/0 = 0
+10:22/0 = 0
+10:23/0 = 0
+10:24/0 = 0
+10:25/0 = 0
+11:0/0 = 0
+11:1/0 = 0
+11:2/0 = 0
+11:3/0 = 0
+11:4/0 = 0
+11:5/0 = 0
+11:6/0 = 0
+11:7/0 = 0
+11:8/0 = 0
+11:9/0 = 0
+11:10/0 = 0
+11:11/0 = 0
+11:12/0 = 0
+11:13/0 = 0
+11:14/0 = 0
+11:15/0 = 0
+11:16/0 = 0
+11:17/0 = 0
+11:18/0 = 0
+11:19/0 = 0
+11:20/0 = 0
+11:21/0 = 0
+11:22/0 = 0
+11:23/0 = 0
+11:24/0 = 0
+11:25/0 = 0
+12:0/0 = 0
+12:1/0 = 0
+12:2/0 = 0
+12:3/0 = 0
+12:4/0 = 0
+12:5/0 = 0
+12:6/0 = 0
+12:7/0 = 0
+12:8/0 = 0
+12:9/0 = 0
+12:10/0 = 0
+12:11/0 = 0
+12:12/0 = 0
+12:13/0 = 0
+12:14/0 = 0
+12:15/0 = 0
+12:16/0 = 0
+12:17/0 = 0
+12:18/0 = 0
+12:19/0 = 0
+12:20/0 = 0
+12:21/0 = 0
+12:22/0 = 0
+12:23/0 = 0
+12:24/0 = 0
+12:25/0 = 0
+13:0/0 = 0
+13:1/0 = 0
+13:2/0 = 0
+13:3/0 = 0
+13:4/0 = 0
+13:5/0 = 0
+13:6/0 = 0
+13:7/0 = 0
+13:8/0 = 0
+13:9/0 = 0
+13:10/0 = 0
+13:11/0 = 0
+13:12/0 = 0
+13:13/0 = 0
+13:14/0 = 0
+13:15/0 = 0
+13:16/0 = 0
+13:17/0 = 0
+13:18/0 = 0
+13:19/0 = 0
+13:20/0 = 0
+13:21/0 = 0
+13:22/0 = 0
+13:23/0 = 0
+13:24/0 = 0
+13:25/0 = 0
+14:0/0 = 0
+14:1/0 = 0
+14:2/0 = 0
+14:3/0 = 0
+14:4/0 = 0
+14:5/0 = 0
+14:6/0 = 0
+14:7/0 = 0
+14:8/0 = 0
+14:9/0 = 0
+14:10/0 = 0
+14:11/0 = 0
+14:12/0 = 0
+14:13/0 = 0
+14:14/0 = 0
+14:15/0 = 0
+14:16/0 = 0
+14:17/0 = 0
+14:18/0 = 0
+14:19/0 = 0
+14:20/0 = 0
+14:21/0 = 0
+14:22/0 = 0
+14:23/0 = 0
+14:24/0 = 0
+14:25/0 = 0
+15:0/0 = 0
+15:1/0 = 0
+15:2/0 = 0
+15:3/0 = 0
+15:4/0 = 0
+15:5/0 = 0
+15:6/0 = 0
+15:7/0 = 0
+15:8/0 = 0
+15:9/0 = 0
+15:10/0 = 0
+15:11/0 = 0
+15:12/0 = 0
+15:13/0 = 0
+15:14/0 = 0
+15:15/0 = 0
+15:16/0 = 0
+15:17/0 = 0
+15:18/0 = 0
+15:19/0 = 0
+15:20/0 = 0
+15:21/0 = 0
+15:22/0 = 0
+15:23/0 = 0
+15:24/0 = 0
+15:25/0 = 0
+16:0/0 = 0
+16:1/0 = 0
+16:2/0 = 0
+16:3/0 = 0
+16:4/0 = 0
+16:5/0 = 0
+16:6/0 = 0
+16:7/0 = 0
+16:8/0 = 0
+16:9/0 = 0
+16:10/0 = 0
+16:11/0 = 0
+16:12/0 = 0
+16:13/0 = 0
+16:14/0 = 0
+16:15/0 = 0
+16:16/0 = 0
+16:17/0 = 0
+16:18/0 = 0
+16:19/0 = 0
+16:20/0 = 0
+16:21/0 = 0
+16:22/0 = 0
+16:23/0 = 0
+16:24/0 = 0
+16:25/0 = 0
+17:0/0 = 0
+17:1/0 = 0
+17:2/0 = 0
+17:3/0 = 0
+17:4/0 = 0
+17:5/0 = 0
+17:6/0 = 0
+17:7/0 = 0
+17:8/0 = 0
+17:9/0 = 0
+17:10/0 = 0
+17:11/0 = 0
+17:12/0 = 0
+17:13/0 = 0
+17:14/0 = 0
+17:15/0 = 0
+17:16/0 = 0
+17:17/0 = 0
+17:18/0 = 0
+17:19/0 = 0
+17:20/0 = 0
+17:21/0 = 0
+17:22/0 = 0
+17:23/0 = 0
+17:24/0 = 0
+17:25/0 = 0
+18:0/0 = 0
+18:1/0 = 0
+18:2/0 = 0
+18:3/0 = 0
+18:4/0 = 0
+18:5/0 = 0
+18:6/0 = 0
+18:7/0 = 0
+18:8/0 = 0
+18:9/0 = 0
+18:10/0 = 0
+18:11/0 = 0
+18:12/0 = 0
+18:13/0 = 0
+18:14/0 = 0
+18:15/0 = 0
+18:16/0 = 0
+18:17/0 = 0
+18:18/0 = 0
+18:19/0 = 0
+18:20/0 = 0
+18:21/0 = 0
+18:22/0 = 0
+18:23/0 = 0
+18:24/0 = 0
+18:25/0 = 0
+19:0/0 = 0
+19:1/0 = 0
+19:2/0 = 0
+19:3/0 = 0
+19:4/0 = 0
+19:5/0 = 0
+19:6/0 = 0
+19:7/0 = 0
+19:8/0 = 0
+19:9/0 = 0
+19:10/0 = 0
+19:11/0 = 0
+19:12/0 = 0
+19:13/0 = 0
+19:14/0 = 0
+19:15/0 = 0
+19:16/0 = 0
+19:17/0 = 0
+19:18/0 = 0
+19:19/0 = 0
+19:20/0 = 0
+19:21/0 = 0
+19:22/0 = 0
+19:23/0 = 0
+19:24/0 = 0
+19:25/0 = 0
+20:0/0 = 0
+20:1/0 = 0
+20:2/0 = 0
+20:3/0 = 0
+20:4/0 = 0
+20:5/0 = 0
+20:6/0 = 0
+20:7/0 = 0
+20:8/0 = 0
+20:9/0 = 0
+20:10/0 = 0
+20:11/0 = 0
+20:12/0 = 0
+20:13/0 = 0
+20:14/0 = 0
+20:15/0 = 0
+20:16/0 = 0
+20:17/0 = 0
+20:18/0 = 0
+20:19/0 = 0
+20:20/0 = 0
+20:21/0 = 0
+20:22/0 = 0
+20:23/0 = 0
+20:24/0 = 0
+20:25/0 = 0
+21:0/0 = 0
+21:1/0 = 0
+21:2/0 = 0
+21:3/0 = 0
+21:4/0 = 0
+21:5/0 = 0
+21:6/0 = 0
+21:7/0 = 0
+21:8/0 = 0
+21:9/0 = 0
+21:10/0 = 0
+21:11/0 = 0
+21:12/0 = 0
+21:13/0 = 0
+21:14/0 = 0
+21:15/0 = 0
+21:16/0 = 0
+21:17/0 = 0
+21:18/0 = 0
+21:19/0 = 0
+21:20/0 = 0
+21:21/0 = 0
+21:22/0 = 0
+21:23/0 = 0
+21:24/0 = 0
+21:25/0 = 0
+22:0/0 = 0
+22:1/0 = 0
+22:2/0 = 0
+22:3/0 = 0
+22:4/0 = 0
+22:5/0 = 0
+22:6/0 = 0
+22:7/0 = 0
+22:8/0 = 0
+22:9/0 = 0
+22:10/0 = 0
+22:11/0 = 0
+22:12/0 = 0
+22:13/0 = 0
+22:14/0 = 0
+22:15/0 = 0
+22:16/0 = 0
+22:17/0 = 0
+22:18/0 = 0
+22:19/0 = 0
+22:20/0 = 0
+22:21/0 = 0
+22:22/0 = 0
+22:23/0 = 0
+22:24/0 = 0
+22:25/0 = 0
+23:0/0 = 0
+23:1/0 = 0
+23:2/0 = 0
+23:3/0 = 0
+23:4/0 = 0
+23:5/0 = 0
+23:6/0 = 0
+23:7/0 = 0
+23:8/0 = 0
+23:9/0 = 0
+23:10/0 = 0
+23:11/0 = 0
+23:12/0 = 0
+23:13/0 = 0
+23:14/0 = 0
+23:15/0 = 0
+23:16/0 = 0
+23:17/0 = 0
+23:18/0 = 0
+23:19/0 = 0
+23:20/0 = 0
+23:21/0 = 0
+23:22/0 = 0
+23:23/0 = 0
+23:24/0 = 0
+23:25/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_hw63x"]
+sources/0 = SubResource("TileSetAtlasSource_qa2tt")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qwok3"]
+size = Vector2(21, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hq7ba"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_down1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_down1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_down2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_down3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_down4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_down5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_down6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_down7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_down8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_down9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_down10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_down11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_down12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_down13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_down14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_down15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_down16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_down17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_down18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_down19")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_down20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_down21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_down22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_down23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_down24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_down25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_down26")
+}],
+"loop": true,
+"name": &"walk_down",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("96_left1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_left2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_left3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_left4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_left5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_left6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("102_left7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_left8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_left9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_left10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_left11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_left12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_left13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_left14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_left15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("111_left16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_left17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_left18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_left19")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_left20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_left21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_left22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_left23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_left24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("120_left25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_left26")
+}],
+"loop": true,
+"name": &"walk_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("70_right1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_right2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_right3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_right4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_right5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_right6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_right7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_right8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_right9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_right10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_right11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_right12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_right13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("83_right14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_right15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_right16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_right17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_right18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("88_right19")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_right20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_right21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_right22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_right23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("93_right24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_right25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_right26")
+}],
+"loop": true,
+"name": &"walk_right",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("44_up1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_up2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_up3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_up4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_up5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_up6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_up7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_up8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_up9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_up10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_up11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_up12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_up13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_up14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_up15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_up16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_up17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_up18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_up19")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_up20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_up21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_up22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_up23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_up24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_up25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_up26")
+}],
+"loop": true,
+"name": &"walk_up",
+"speed": 30.0
+}]
+
+[node name="MainScene" type="Node2D"]
+script = ExtResource("1_n3d08")
+enemy_scene = ExtResource("2_enemy")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_set = SubResource("TileSet_hw63x")
+script = ExtResource("3_fvjh4")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+collision_layer = 2
+script = ExtResource("5_x3yb1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_qwok3")
+debug_color = Color(0.936318, 0.957026, 1, 0.42)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_hq7ba")
+animation = &"walk_down"
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="UIContainer" type="HBoxContainer" parent="UI"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="btn_attributes" type="Button" parent="UI/UIContainer"]
+layout_mode = 2
+text = "属性"
+
+[node name="btn_inventory" type="Button" parent="UI/UIContainer"]
+layout_mode = 2
+text = "背包"
+
+[node name="btn_equipment" type="Button" parent="UI/UIContainer"]
+layout_mode = 2
+text = "装备"
+
+[node name="btn_skills" type="Button" parent="UI/UIContainer"]
+layout_mode = 2
+text = "技能"
+
+[node name="btn_save" type="Button" parent="UI/UIContainer"]
+layout_mode = 2
+text = "存档"
+
+[node name="btn_quit" type="Button" parent="UI/UIContainer"]
+layout_mode = 2
+text = "退出"
+
+[node name="AttributeWindow" parent="UI" instance=ExtResource("17_attr")]
+
+[node name="TextureRect" type="TextureRect" parent="UI/AttributeWindow"]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 400.0
+texture = ExtResource("15_udpan")
+
+[node name="InventoryWindow" type="Panel" parent="UI"]
+visible = false
+offset_top = 60.0
+offset_right = 40.0
+offset_bottom = 100.0
+script = ExtResource("16_8qwym")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/InventoryWindow"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ItemGrid" type="GridContainer" parent="UI/InventoryWindow/VBoxContainer"]
+layout_mode = 2
+columns = 5
+
+[node name="CloseButton" type="Button" parent="UI/InventoryWindow/VBoxContainer"]
+layout_mode = 2
+text = "关闭"
+
+[node name="EquipmentWindow" parent="UI" instance=ExtResource("122_equipment")]
+
+[node name="SkillWindow" parent="UI" instance=ExtResource("123_skill")]
+
+[node name="StatusBar" parent="UI" instance=ExtResource("18_statusbar")]

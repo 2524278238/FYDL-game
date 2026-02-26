@@ -1,0 +1,613 @@
+[gd_scene load_steps=116 format=3 uid="uid://d1r2s3t4u5v6w"]
+
+[ext_resource type="Script" path="res://script/building/building_interior.gd" id="1_interior"]
+[ext_resource type="Script" path="res://script/player.gd" id="5_x3yb1"]
+[ext_resource type="Texture2D" uid="uid://1iioq325u8jx" path="res://assets/ui/UI_Sprite.png" id="15_udpan"]
+[ext_resource type="Script" path="res://script/inventory_window.gd" id="16_8qwym"]
+[ext_resource type="PackedScene" uid="uid://cwp5x3gtp760" path="res://scence/AttributeWindow.tscn" id="17_attr"]
+[ext_resource type="Texture2D" uid="uid://dwtwt2e0xw76m" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_01.png" id="18_down1"]
+[ext_resource type="PackedScene" uid="uid://1xvhbansodqa" path="res://scence/StatusBar.tscn" id="18_statusbar"]
+[ext_resource type="Texture2D" uid="uid://btsoljsu5sjo0" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_02.png" id="19_down2"]
+[ext_resource type="PackedScene" uid="uid://b8efk4k0h4vig" path="res://scence/trade/ShopUI.tscn" id="19_shop_ui"]
+[ext_resource type="Texture2D" uid="uid://bfrctb5m6m7i5" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_03.png" id="20_down3"]
+[ext_resource type="Texture2D" uid="uid://b8jw7ujlwf4ed" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_04.png" id="21_down4"]
+[ext_resource type="Texture2D" uid="uid://burwdr1ekha4a" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_05.png" id="22_down5"]
+[ext_resource type="Texture2D" uid="uid://bklbkyk8mbtjc" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_06.png" id="23_down6"]
+[ext_resource type="Texture2D" uid="uid://dyxxd5k0nhgyy" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_07.png" id="24_down7"]
+[ext_resource type="Texture2D" uid="uid://jcu0bwrrrksj" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_08.png" id="25_down8"]
+[ext_resource type="Texture2D" uid="uid://ci54p3e5mee4n" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_09.png" id="26_down9"]
+[ext_resource type="Texture2D" uid="uid://c4bw6vywwj3ph" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_10.png" id="27_down10"]
+[ext_resource type="Texture2D" uid="uid://db7nnqdecclbn" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_11.png" id="28_down11"]
+[ext_resource type="Texture2D" uid="uid://dcyw6c64myyux" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_12.png" id="29_down12"]
+[ext_resource type="Texture2D" uid="uid://cblqmxgyy6emt" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_13.png" id="30_down13"]
+[ext_resource type="Texture2D" uid="uid://birq6pen8rf3w" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_14.png" id="31_down14"]
+[ext_resource type="Texture2D" uid="uid://6yptinea2hwf" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_15.png" id="32_down15"]
+[ext_resource type="Texture2D" uid="uid://68trahdwo5tu" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_16.png" id="33_down16"]
+[ext_resource type="Texture2D" uid="uid://ct7pmvv8sqxos" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_17.png" id="34_down17"]
+[ext_resource type="Texture2D" uid="uid://ufwgeg7l12q3" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_18.png" id="35_down18"]
+[ext_resource type="Texture2D" uid="uid://3h5iesbkbq2h" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_19.png" id="36_down19"]
+[ext_resource type="Texture2D" uid="uid://d32fdxspnt6hm" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_20.png" id="37_down20"]
+[ext_resource type="Texture2D" uid="uid://b18ceyxpc5rji" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_21.png" id="38_down21"]
+[ext_resource type="Texture2D" uid="uid://cc43p3onm2sjc" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_22.png" id="39_down22"]
+[ext_resource type="Texture2D" uid="uid://dwgcfagdrmpd5" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_23.png" id="40_down23"]
+[ext_resource type="Texture2D" uid="uid://4n1j78p2em5j" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_24.png" id="41_down24"]
+[ext_resource type="Texture2D" uid="uid://cq6rdnmjlbfeq" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_25.png" id="42_down25"]
+[ext_resource type="Texture2D" uid="uid://cxsiov0h2q04e" path="res://assets/player/人物向下走/Crouched Walking (3)_export_mixamocom_26.png" id="43_down26"]
+[ext_resource type="Texture2D" uid="uid://b1lsg235ndblj" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_01.png" id="44_up1"]
+[ext_resource type="Texture2D" uid="uid://c641vh50k824a" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_02.png" id="45_up2"]
+[ext_resource type="Texture2D" uid="uid://bvcfgl6nvut6u" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_03.png" id="46_up3"]
+[ext_resource type="Texture2D" uid="uid://crkhbly0yr6w2" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_04.png" id="47_up4"]
+[ext_resource type="Texture2D" uid="uid://bmn5n3t08k4t0" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_05.png" id="48_up5"]
+[ext_resource type="Texture2D" uid="uid://b01y0ri17mvyk" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_06.png" id="49_up6"]
+[ext_resource type="Texture2D" uid="uid://dib0qq35vme17" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_07.png" id="50_up7"]
+[ext_resource type="Texture2D" uid="uid://dgyjm6fwkncai" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_08.png" id="51_up8"]
+[ext_resource type="Texture2D" uid="uid://lri1tg0y6q1y" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_09.png" id="52_up9"]
+[ext_resource type="Texture2D" uid="uid://bb4sot3ug0ven" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_10.png" id="53_up10"]
+[ext_resource type="Texture2D" uid="uid://cijsul2lcrjhf" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_11.png" id="54_up11"]
+[ext_resource type="Texture2D" uid="uid://d0mscn3fe0ml3" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_12.png" id="55_up12"]
+[ext_resource type="Texture2D" uid="uid://dkwpl3s623qpy" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_13.png" id="56_up13"]
+[ext_resource type="Texture2D" uid="uid://dk3mq41doom86" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_14.png" id="57_up14"]
+[ext_resource type="Texture2D" uid="uid://ysmkbkwd65nw" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_15.png" id="58_up15"]
+[ext_resource type="Texture2D" uid="uid://bsbk7ryg030ns" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_16.png" id="59_up16"]
+[ext_resource type="Texture2D" uid="uid://uv8fy2ifrlo2" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_17.png" id="60_up17"]
+[ext_resource type="Texture2D" uid="uid://dthstc3tdwsl4" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_18.png" id="61_up18"]
+[ext_resource type="Texture2D" uid="uid://wvleyqrfd0ud" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_19.png" id="62_up19"]
+[ext_resource type="Texture2D" uid="uid://d2yqu340fdtan" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_20.png" id="63_up20"]
+[ext_resource type="Texture2D" uid="uid://c1bg13ewu6yvk" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_21.png" id="64_up21"]
+[ext_resource type="Texture2D" uid="uid://cp4stiarpifss" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_22.png" id="65_up22"]
+[ext_resource type="Texture2D" uid="uid://capa8j3li0e4v" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_23.png" id="66_up23"]
+[ext_resource type="Texture2D" uid="uid://dar1m73bktl7f" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_24.png" id="67_up24"]
+[ext_resource type="Texture2D" uid="uid://eontk4njjk2f" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_25.png" id="68_up25"]
+[ext_resource type="Texture2D" uid="uid://dfqw3eu411p73" path="res://assets/player/人物向上走/Crouched Walking (3)_export_mixamocom_26.png" id="69_up26"]
+[ext_resource type="Texture2D" uid="uid://d3dyc7shpgwg4" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_01.png" id="70_right1"]
+[ext_resource type="Texture2D" uid="uid://6g66uak74qxg" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_02.png" id="71_right2"]
+[ext_resource type="Texture2D" uid="uid://cp7ann30skbg6" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_03.png" id="72_right3"]
+[ext_resource type="Texture2D" uid="uid://bfl03f7guvq0f" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_04.png" id="73_right4"]
+[ext_resource type="Texture2D" uid="uid://c30dur4gk107x" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_05.png" id="74_right5"]
+[ext_resource type="Texture2D" uid="uid://c84erl5emsbyg" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_06.png" id="75_right6"]
+[ext_resource type="Texture2D" uid="uid://d3h8ey5t8k714" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_07.png" id="76_right7"]
+[ext_resource type="Texture2D" uid="uid://d1ytwyryittja" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_08.png" id="77_right8"]
+[ext_resource type="Texture2D" uid="uid://emcfbsu7l2tv" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_09.png" id="78_right9"]
+[ext_resource type="Texture2D" uid="uid://dgpt5b686iyld" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_10.png" id="79_right10"]
+[ext_resource type="Texture2D" uid="uid://cn0nd13armn2c" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_11.png" id="80_right11"]
+[ext_resource type="Texture2D" uid="uid://camrqt8bns1hi" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_12.png" id="81_right12"]
+[ext_resource type="Texture2D" uid="uid://b4o7pb2coob0m" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_13.png" id="82_right13"]
+[ext_resource type="Texture2D" uid="uid://dus4c83nibk2o" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_14.png" id="83_right14"]
+[ext_resource type="Texture2D" uid="uid://cpcbq1n0jm81f" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_15.png" id="84_right15"]
+[ext_resource type="Texture2D" uid="uid://dm558cpusxydq" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_16.png" id="85_right16"]
+[ext_resource type="Texture2D" uid="uid://badmnxmqunu7a" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_17.png" id="86_right17"]
+[ext_resource type="Texture2D" uid="uid://bs1n7atiwodu0" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_18.png" id="87_right18"]
+[ext_resource type="Texture2D" uid="uid://duejt0ncohgsw" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_19.png" id="88_right19"]
+[ext_resource type="Texture2D" uid="uid://bgtved3eo3h56" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_20.png" id="89_right20"]
+[ext_resource type="Texture2D" uid="uid://dvbyjrm8i3rc4" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_21.png" id="90_right21"]
+[ext_resource type="Texture2D" uid="uid://bqtx8u3h8pv4o" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_22.png" id="91_right22"]
+[ext_resource type="Texture2D" uid="uid://3ydxpks4gu4a" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_23.png" id="92_right23"]
+[ext_resource type="Texture2D" uid="uid://dpox01rmqweuo" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_24.png" id="93_right24"]
+[ext_resource type="Texture2D" uid="uid://b6iapj6ej821b" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_25.png" id="94_right25"]
+[ext_resource type="Texture2D" uid="uid://k8tx32otofbo" path="res://assets/player/人物向右走/Crouched Walking (3)_export_mixamocom_26.png" id="95_right26"]
+[ext_resource type="Texture2D" uid="uid://bka434npan3ix" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_01.png" id="96_left1"]
+[ext_resource type="Texture2D" uid="uid://c771kbmci5yfn" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_02.png" id="97_left2"]
+[ext_resource type="Texture2D" uid="uid://d3pet1we4wp4" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_03.png" id="98_left3"]
+[ext_resource type="Texture2D" uid="uid://b6hybnbghgbvc" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_04.png" id="99_left4"]
+[ext_resource type="Texture2D" uid="uid://ofixvfswuc63" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_05.png" id="100_left5"]
+[ext_resource type="Texture2D" uid="uid://kst40hnmvtqt" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_06.png" id="101_left6"]
+[ext_resource type="Texture2D" uid="uid://yi280b3wd6h4" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_07.png" id="102_left7"]
+[ext_resource type="Texture2D" uid="uid://r6fi05ud03sl" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_08.png" id="103_left8"]
+[ext_resource type="Texture2D" uid="uid://bdb7gvow208gb" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_09.png" id="104_left9"]
+[ext_resource type="Texture2D" uid="uid://wy78487wc4pp" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_10.png" id="105_left10"]
+[ext_resource type="Texture2D" uid="uid://cdbamu7dpmwfy" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_11.png" id="106_left11"]
+[ext_resource type="Texture2D" uid="uid://3w04wn7alcsd" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_12.png" id="107_left12"]
+[ext_resource type="Texture2D" uid="uid://bou0gmmwr1h67" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_13.png" id="108_left13"]
+[ext_resource type="Texture2D" uid="uid://bvhlaxsyolctm" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_14.png" id="109_left14"]
+[ext_resource type="Texture2D" uid="uid://dm4fakwt88tgc" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_15.png" id="110_left15"]
+[ext_resource type="Texture2D" uid="uid://bj4wvwect57t3" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_16.png" id="111_left16"]
+[ext_resource type="Texture2D" uid="uid://3647ck60oggy" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_17.png" id="112_left17"]
+[ext_resource type="Texture2D" uid="uid://dtxw4udujsc7g" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_18.png" id="113_left18"]
+[ext_resource type="Texture2D" uid="uid://bfgs7yholq8kp" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_19.png" id="114_left19"]
+[ext_resource type="Texture2D" uid="uid://d0ngkknl1redy" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_20.png" id="115_left20"]
+[ext_resource type="Texture2D" uid="uid://d0rlovwxcufgp" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_21.png" id="116_left21"]
+[ext_resource type="Texture2D" uid="uid://bjes16eye0g0u" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_22.png" id="117_left22"]
+[ext_resource type="Texture2D" uid="uid://cdnqxujqwtj7v" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_23.png" id="118_left23"]
+[ext_resource type="Texture2D" uid="uid://b17d6cj7541si" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_24.png" id="119_left24"]
+[ext_resource type="Texture2D" uid="uid://yaarhik0cvet" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_25.png" id="120_left25"]
+[ext_resource type="Texture2D" uid="uid://jr4pum113qn" path="res://assets/player/人物向左走/Crouched Walking (3)_export_mixamocom_26.png" id="121_left26"]
+[ext_resource type="PackedScene" uid="uid://bwp5x3gtp761" path="res://scence/EquipmentWindow.tscn" id="122_equipment"]
+[ext_resource type="PackedScene" uid="uid://b2r2spgi01wf3" path="res://scence/SkillWindow.tscn" id="123_skill"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hq7ba"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_down1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_down2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_down3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_down4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_down5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_down6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_down7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_down8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_down9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_down10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_down11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_down12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_down13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_down14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_down15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_down16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_down17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_down18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_down19")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_down20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_down21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_down22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_down23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_down24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_down25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_down26")
+}],
+"loop": true,
+"name": &"walk_down",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("96_left1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_left2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_left3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_left4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_left5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_left6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("102_left7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_left8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_left9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_left10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_left11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_left12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_left13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_left14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_left15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("111_left16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_left17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_left18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_left19")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_left20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_left21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_left22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_left23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_left24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("120_left25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_left26")
+}],
+"loop": true,
+"name": &"walk_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("70_right1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_right2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_right3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_right4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_right5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_right6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_right7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_right8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_right9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_right10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_right11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_right12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_right13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("83_right14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_right15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_right16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_right17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_right18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("88_right19")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_right20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_right21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_right22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_right23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("93_right24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_right25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_right26")
+}],
+"loop": true,
+"name": &"walk_right",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("44_up1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_up2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_up3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_up4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_up5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_up6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_up7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_up8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_up9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_up10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_up11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_up12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_up13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_up14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_up15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_up16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_up17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_up18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_up19")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_up20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_up21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_up22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_up23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_up24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_up25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_up26")
+}],
+"loop": true,
+"name": &"walk_up",
+"speed": 30.0
+}]
+
+[node name="BuildingInterior" type="Node2D"]
+script = ExtResource("1_interior")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_top = -5.0
+offset_right = 1024.0
+offset_bottom = 1019.0
+mouse_filter = 2
+color = Color(0.8, 0.7, 0.6, 1)
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(512, 512)
+collision_layer = 2
+script = ExtResource("5_x3yb1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_hq7ba")
+animation = &"walk_down"
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="UIContainer" type="HBoxContainer" parent="UI"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="btn_attributes" type="Button" parent="UI/UIContainer"]
+layout_mode = 2
+text = "属性"
+
+[node name="btn_inventory" type="Button" parent="UI/UIContainer"]
+layout_mode = 2
+text = "背包"
+
+[node name="btn_equipment" type="Button" parent="UI/UIContainer"]
+layout_mode = 2
+text = "装备"
+
+[node name="btn_skills" type="Button" parent="UI/UIContainer"]
+layout_mode = 2
+text = "技能"
+
+[node name="btn_save" type="Button" parent="UI/UIContainer"]
+layout_mode = 2
+text = "存档"
+
+[node name="btn_exit" type="Button" parent="UI/UIContainer"]
+layout_mode = 2
+text = "离开建筑"
+
+[node name="AttributeWindow" parent="UI" instance=ExtResource("17_attr")]
+
+[node name="TextureRect" type="TextureRect" parent="UI/AttributeWindow"]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 400.0
+texture = ExtResource("15_udpan")
+
+[node name="InventoryWindow" type="Panel" parent="UI"]
+visible = false
+offset_top = 60.0
+offset_right = 40.0
+offset_bottom = 100.0
+script = ExtResource("16_8qwym")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/InventoryWindow"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ItemGrid" type="GridContainer" parent="UI/InventoryWindow/VBoxContainer"]
+layout_mode = 2
+columns = 5
+
+[node name="CloseButton" type="Button" parent="UI/InventoryWindow/VBoxContainer"]
+layout_mode = 2
+text = "关闭"
+
+[node name="EquipmentWindow" parent="UI" instance=ExtResource("122_equipment")]
+
+[node name="SkillWindow" parent="UI" instance=ExtResource("123_skill")]
+
+[node name="StatusBar" parent="UI" instance=ExtResource("18_statusbar")]
+
+[node name="BuildingInfo" type="Panel" parent="UI"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -184.0
+offset_right = 388.0
+offset_bottom = -1.0
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/BuildingInfo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="UI/BuildingInfo/VBoxContainer"]
+layout_mode = 2
+text = "建筑信息"
+horizontal_alignment = 1
+
+[node name="InfoLabel" type="Label" parent="UI/BuildingInfo/VBoxContainer"]
+layout_mode = 2
+text = "欢迎来到建筑内部"
+
+[node name="InternalBuildingInfo" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/InternalBuildingInfo"]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="UI/InternalBuildingInfo/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "建筑名称"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="RichTextLabel" parent="UI/InternalBuildingInfo/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "这里是建筑的详细描述..."
+fit_content = true
+
+[node name="CloseButton" type="Button" parent="UI/InternalBuildingInfo/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "关闭"
+
+[node name="ShopUI" parent="UI" instance=ExtResource("19_shop_ui")]
+
+[connection signal="pressed" from="UI/InternalBuildingInfo/VBox/CloseButton" to="." method="_on_internal_building_info_closed"]
