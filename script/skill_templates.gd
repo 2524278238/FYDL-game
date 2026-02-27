@@ -63,6 +63,27 @@ var skill_templates = {
 			"bullet_speed": 500,  # 子弹速度
 			"sound_effect": "precision_shot"  # 音效名称
 		}
+	},
+	1004: {
+		"id": 1004,
+		"name": "地爆天星",
+		"description": "向最近的敌人扔出法宝，触碰敌人后爆炸，对范围内所有敌人造成伤害。",
+		"icon_path": "res://assets/items/地爆天星.png",
+		"skill_type": "attack",
+		"weapon_requirement": "none",
+		"cooldown": 0,
+		"cost_type": "LL",
+		"cost_value": 50,
+		"cast_time": 0.5,
+		"range": 1000, # 搜索敌人的范围
+		"target_type": "enemy",
+		"effects": {
+			"damage": 100,
+			"explosion_radius": 200,
+			"projectile_scene": "res://scence/skills/dibao_tianxing_projectile.tscn",
+			"explosion_scene": "res://scence/skills/dibao_tianxing_explosion.tscn",
+			"sound_effect": "res://assets/player/music/近战攻击命中音效1.ogg"
+		}
 	}
 }
 

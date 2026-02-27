@@ -1,0 +1,142 @@
+[gd_scene load_steps=2 format=3 uid="uid://cde1f2g3h4i5j"]
+
+[ext_resource type="Script" path="res://script/ui/refinery_material_ui.gd" id="1_refinery_material"]
+
+[node name="RefineryMaterialUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_refinery_material")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -280.0
+offset_right = 450.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 10.0
+offset_right = 100.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "炼器坊 - 选材"
+horizontal_alignment = 1
+
+[node name="MainContainer" type="HBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 50.0
+offset_right = -20.0
+offset_bottom = -60.0
+
+[node name="LeftPanel" type="VBoxContainer" parent="Panel/MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="PlayerInventoryLabel" type="Label" parent="Panel/MainContainer/LeftPanel"]
+layout_mode = 2
+text = "玩家背包（材料）"
+
+[node name="InventoryScroll" type="ScrollContainer" parent="Panel/MainContainer/LeftPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="InventoryGrid" type="GridContainer" parent="Panel/MainContainer/LeftPanel/InventoryScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 4
+
+[node name="VSeparator" type="VSeparator" parent="Panel/MainContainer"]
+layout_mode = 2
+
+[node name="RightPanel" type="VBoxContainer" parent="Panel/MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SelectedMaterialsLabel" type="Label" parent="Panel/MainContainer/RightPanel"]
+layout_mode = 2
+text = "已选材料"
+
+[node name="SelectedScroll" type="ScrollContainer" parent="Panel/MainContainer/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
+horizontal_scroll_mode = 0
+
+[node name="SelectedGrid" type="GridContainer" parent="Panel/MainContainer/RightPanel/SelectedScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 3
+
+[node name="SpiritStoneLabel" type="Label" parent="Panel/MainContainer/RightPanel"]
+layout_mode = 2
+text = "投入灵石："
+
+[node name="SpiritStoneInput" type="LineEdit" parent="Panel/MainContainer/RightPanel"]
+layout_mode = 2
+placeholder_text = "输入数量"
+text = "0"
+
+[node name="TotalPropertiesLabel" type="Label" parent="Panel/MainContainer/RightPanel"]
+layout_mode = 2
+text = "总属性预览"
+
+[node name="PropertiesScroll" type="ScrollContainer" parent="Panel/MainContainer/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PropertiesText" type="RichTextLabel" parent="Panel/MainContainer/RightPanel/PropertiesScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "坚硬: 0
+锋锐: 0
+稳定: 0
+..."
+
+[node name="ButtonContainer" type="HBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -50.0
+offset_right = 200.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="BackButton" type="Button" parent="Panel/ButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "返回上一步"
+
+[node name="ConfirmButton" type="Button" parent="Panel/ButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "开始炼制" 

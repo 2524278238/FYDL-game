@@ -48,8 +48,16 @@ var player_data : Dictionary = {
 	{"item_id": 2002, 'count': 1},  # 灵能枪
 	{"item_id": 3001, 'count': 1},  # 战盔
 	{"item_id": 1003, 'count': 3},  # 水晶
-	{"item_id": 1004, 'count': 2}   # 陨铁
+	{"item_id": 1004, 'count': 2},   # 陨铁
 	],
+	"cultivation_data": {
+		"current_realm": 0, # CultivationRealm.MORTAL
+		"cultivation_progress": 0.0,
+		"total_cultivation_time": 0.0,
+		"is_cultivating": false,
+		"accumulated_consumption": 0.0
+	},
+
 	'equipment': {
 		"主武器": 0,    # 装备的物品ID，0表示未装备
 		"副武器": 0,
@@ -85,6 +93,9 @@ var notification_queue: Array = []
 var current_notification: String = ""
 var notification_timer: float = 0.0
 const NOTIFICATION_DURATION: float = 3.0
+
+# 信号
+signal notification(message, duration)
 
 func _ready():
 	
@@ -191,23 +202,19 @@ func save_game():
 	# 根据当前场景类型查找玩家节点
 	if current_scene.name == "MainScene":
 		player_node = get_node_or_null("/root/MainScene/Player")
-		
-		player_data["position"] = player_node.position
-		print("玩家在主世界存档，保存当前位置: %s" % player_data["position"])
-	elif current_scene.name == "BuildingInterior":
-		# 建筑内部场景：不更新玩家位置，使用建筑外的位置
-		pass
 	else:
 		# 其他场景：尝试通过通用路径查找
 		player_node = current_scene.get_node_or_null("Player")
-		if player_node:
-			player_data["position"] = player_node.position
-	
-	# 保存修炼数据
-	var cultivation_system = get_node_or_null("/root/CultivationSystem")
-	if cultivation_system and cultivation_system.has_method("save_cultivation_data"):
-		cultivation_system.save_cultivation_data()
-		print("修炼数据已保存")
+
+	if player_node:
+		player_data["position"] = player_node.position
+		# 从玩家节点同步最新的修炼数据到GameState以供保存
+		# if player_node.has_method("get_cultivation_data"):
+		# 	player_data["cultivation_data"] = player_node.get_cultivation_data().duplicate(true)
+		print("玩家位置已更新准备保存")
+	elif current_scene.name == "BuildingInterior":
+		# 建筑内部场景：不更新玩家位置
+		pass
 	
 	# 获取地图数据
 	var map_data = null
@@ -298,12 +305,6 @@ func load_game():
 	if save_data.has("player_data"):
 		player_data = save_data["player_data"]
 	
-	# 加载修炼数据
-	var cultivation_system = get_node_or_null("/root/CultivationSystem")
-	if cultivation_system and cultivation_system.has_method("load_cultivation_data"):
-		cultivation_system.load_cultivation_data()
-		print("修炼数据已加载")
-	
 	# 加载建筑和怪物数据
 	if save_data.has("buildings_data"):
 		map_buildings_data = save_data["buildings_data"]
@@ -355,6 +356,13 @@ func load_game():
 	else:
 		print("当前建筑: 无")
 	
+	var player_node = get_tree().get_first_node_in_group("player")
+	if player_node:
+		player_node.position = player_data["position"]
+		# 修炼数据现在直接在 player_data 中，由 player 脚本读取，无需手动同步
+		# if player_data.has("cultivation_data"):
+		# 	player_node.cultivation_data = player_data.get("cultivation_data").duplicate(true)
+
 	return true
 
 # 获取当前存档数据
@@ -492,6 +500,9 @@ func unequip_item(slot: String) -> bool:
 # 应用装备属性加成
 func apply_equipment_attributes(item_id: int, is_equip: bool):
 	var item_template = ItemTemplates.get_item_template(item_id)
+	if item_template.is_empty():
+		return
+		
 	var attributes = item_template.get("attributes", {})
 	
 	for attr_name in attributes.keys():
@@ -501,6 +512,22 @@ func apply_equipment_attributes(item_id: int, is_equip: bool):
 				player_data[attr_name] += value
 			else:
 				player_data[attr_name] -= value
+	
+	# 处理装备授予的技能
+	var granted_skill = item_template.get("grants_skill", 0)
+	if granted_skill != 0:
+		if is_equip:
+			# 添加技能
+			if not granted_skill in player_data.learned_skills:
+				player_data.learned_skills.append(granted_skill)
+		else:
+			# 移除技能
+			if granted_skill in player_data.learned_skills:
+				player_data.learned_skills.erase(granted_skill)
+				# 从快捷键中移除
+				for key in player_data.skill_hotkeys:
+					if player_data.skill_hotkeys[key] == granted_skill:
+						player_data.skill_hotkeys[key] = 0
 
 # 获取所有装备的总属性加成
 func get_total_equipment_attributes() -> Dictionary:
@@ -704,3 +731,47 @@ func update_notifications(delta: float):
 # 获取当前通知
 func get_current_notification() -> String:
 	return current_notification
+
+func new_game():
+	# 重置玩家数据为默认值
+	player_data = {
+		"position": Vector2(600, 400),
+		"name": "玩家",
+		"HPmax": 100,
+		"HP": 100,
+		"LLmax": 500,
+		"LL": 500,
+		"NLmax": 0,
+		"NL": 0,
+		"Str": 10,
+		"Agi": 10,
+		"Int": 10,
+		"Sta": 10,
+		"Cha": 10,
+		"bag": [2001, 3001, 4001],
+		"equipment": {
+			"主武器": 2001,
+			"副武器": 0,
+			"头盔": 3001,
+			"身甲": 0,
+			"鞋子": 0,
+			"法宝": 0,
+			"坐骑": 0
+		},
+		"spirit_stones": 100,
+		"learned_skills": [1001, 1002],
+		"skill_hotkeys": {
+			"1": 1001,
+			"2": 1002
+		},
+		"cultivation_data": {
+			"current_realm": 0, # CultivationRealm.MORTAL
+			"cultivation_progress": 0.0,
+			"total_cultivation_time": 0.0,
+			"is_cultivating": false,
+			"accumulated_consumption": 0.0
+		}
+	}
+	
+	# 重置地图数据...
+	var map_node = get_node_or_null("/root/MainScene/TileMapLayer")

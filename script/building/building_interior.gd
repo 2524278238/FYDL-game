@@ -17,6 +17,7 @@ extends Node2D
 @onready var internal_building_info_panel = $UI/InternalBuildingInfo
 @onready var internal_building_title = $UI/InternalBuildingInfo/VBox/Title
 @onready var internal_building_desc = $UI/InternalBuildingInfo/VBox/Description
+@onready var refinery_button = $UI/InternalBuildingInfo/VBox/ButtonContainer/RefineryButton
 
 # 新增：商店UI引用
 @onready var shop_ui = $UI/ShopUI
@@ -29,6 +30,12 @@ var internal_building_scene = preload("res://scence/building/internal_building.t
 
 # 预加载商店建筑场景
 var shop_building_scene = preload("res://scence/building/shop_building.tscn")
+
+# 预加载炼器坊建筑场景
+var refinery_building_scene = preload("res://scence/building/refinery_building.tscn")
+
+# 预加载炼器坊UI场景
+var refinery_ui_scene = preload("res://scence/ui/refinery_ui.tscn")
 
 # 建筑信息刷新计时器
 var info_refresh_timer: float = 0.0
@@ -312,46 +319,84 @@ func _on_settings_pressed():
 func setup_internal_buildings():
 	var building_data = GameState.current_building_data
 	var internal_buildings = building_data.get("internal_buildings", [])
-	
+
 	if internal_buildings is Array and not internal_buildings.is_empty():
 		for building_info in internal_buildings:
 			var building_id = building_info.get("id")
-			var template = BuildingTemplates.get_internal_building_template(building_id)
-			var combined_data = template.duplicate(true)
-			combined_data.merge(building_info)
 			
-			var internal_building: Node
-			
-			# 检查是否是商店建筑
-			if building_id == 2004:  # 商店ID
-				internal_building = shop_building_scene.instantiate()
-			else:
-				internal_building = internal_building_scene.instantiate()
-			
-			# 1. 立即将节点添加到场景树，这样@onready变量就会被初始化
-			add_child(internal_building)
-			
-			# 2. 现在可以安全地调用setup函数
-			internal_building.setup(combined_data)
-			internal_building.position = building_info.get("position", Vector2.ZERO)
-			
-			# 3. 连接信号
-			if building_id == 2004:  # 商店建筑
-				internal_building.shop_interaction_requested.connect(_on_shop_interaction_requested)
-				print("生成商店建筑: %s 在位置 %s" % [combined_data.get("name"), internal_building.position])
-			else:
-				internal_building.clicked.connect(_on_internal_building_clicked)
-				print("生成内部建筑: %s 在位置 %s" % [combined_data.get("name"), internal_building.position])
+			var building_node: Node = null
 
-# 处理内部建筑点击事件
+			# 根据建筑ID实例化对应的场景
+			if building_id == 2004: # 商店
+				building_node = shop_building_scene.instantiate()
+			elif building_id == 2005: # 炼器坊
+				building_node = refinery_building_scene.instantiate()
+			else: # 其他通用内部建筑
+				building_node = internal_building_scene.instantiate()
+			
+			if building_node:
+				add_child(building_node)
+				building_node.position = building_info.get("position", Vector2.ZERO)
+				# setup函数需要完整的建筑数据，所以我们合并模板和实例数据
+				var template = BuildingTemplates.get_internal_building_template(building_id)
+				var combined_data = template.duplicate(true)
+				combined_data.merge(building_info)
+				building_node.setup(combined_data)
+
+				# 根据建筑类型连接信号
+				if building_id == 2004:
+					if building_node.has_signal("shop_interaction_requested"):
+						building_node.shop_interaction_requested.connect(_on_shop_interaction_requested)
+				elif building_id == 2005:
+					if building_node.has_signal("refinery_interaction_requested"):
+						building_node.refinery_interaction_requested.connect(_on_refinery_interaction_requested)
+				else:
+					if building_node.has_signal("clicked"):
+						building_node.clicked.connect(_on_internal_building_clicked)
+
+# 当内部建筑被点击时调用
 func _on_internal_building_clicked(data: Dictionary):
 	internal_building_title.text = data.get("name", "未知建筑")
 	internal_building_desc.text = data.get("description", "没有描述")
+	
+	# 检查是否是炼器坊（ID 2005），显示或隐藏炼制按钮
+	var building_id = data.get("id", 0)
+	if refinery_button:
+		refinery_button.visible = (building_id == 2005)
+	
 	internal_building_info_panel.visible = true
 
 # 关闭内部建筑详情面板
 func _on_internal_building_info_closed():
-	internal_building_info_panel.visible = false 
+	internal_building_info_panel.visible = false
+
+# 炼制按钮处理函数
+func _on_refinery_button_pressed():
+	print("玩家点击了开始炼制按钮")
+	
+	# 关闭建筑详情面板
+	internal_building_info_panel.visible = false
+	
+	# 打开炼器UI
+	# 检查UI是否已存在，防止重复打开
+	if get_tree().get_root().find_child("RefineryUI", true, false) != null:
+		return
+		
+	var refinery_ui_instance = refinery_ui_scene.instantiate()
+	refinery_ui_instance.name = "RefineryUI"
+	# 将UI添加到场景根节点，确保它显示在最上层
+	get_tree().get_root().add_child(refinery_ui_instance) 
+
+# 处理炼器坊交互事件
+func _on_refinery_interaction_requested(refinery_data: Dictionary):
+	# 检查UI是否已存在，防止重复打开
+	if get_tree().get_root().find_child("RefineryUI", true, false) != null:
+		return
+		
+	var refinery_ui_instance = refinery_ui_scene.instantiate()
+	refinery_ui_instance.name = "RefineryUI"
+	# 将UI添加到场景根节点，确保它显示在最上层
+	get_tree().get_root().add_child(refinery_ui_instance)
 
 # 处理商店交互事件
 func _on_shop_interaction_requested(shop_data: Dictionary):

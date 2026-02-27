@@ -59,6 +59,7 @@ var building_templates = {
 		"max_population": 2000,
 		"internal_buildings": [
 			{"id": 2004, "position": Vector2(400, 200)}, # 商店
+			{"id": 2005, "position": Vector2(600, 300)} # 炼器坊
 		],
 		"wealth": 5000,
 		"food": 3000,
@@ -140,6 +141,17 @@ var internal_building_templates = {
 		"size": Vector2(40, 40),
 		"effects": {
 			"trade_enabled": true  # 启用交易功能
+		}
+	},
+	2005: {
+		"id": 2005,
+		"name": "炼器坊",
+		"description": "炼制法宝、兵器、机械的核心建筑。",
+		"area_size": 5,
+		"image_path": "res://assets/buildings/炼器坊.png",
+		"size": Vector2(40, 40),
+		"effects": {
+			"refining_enabled": true  # 启用炼器功能
 		}
 	}
 }

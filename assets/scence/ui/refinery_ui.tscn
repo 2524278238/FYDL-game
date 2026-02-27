@@ -1,0 +1,209 @@
+[gd_scene load_steps=4 format=3 uid="uid://cvrx4bvlsal33"]
+
+[ext_resource type="Script" path="res://script/ui/refinery_ui.gd" id="1_abc"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_weapon_type"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_function"]
+
+[node name="RefineryUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_abc")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -250.0
+offset_right = 400.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 10.0
+offset_right = 100.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "炼器坊 - 选型"
+horizontal_alignment = 1
+
+[node name="CloseButton" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 40.0
+grow_horizontal = 0
+text = "X"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 50.0
+offset_right = -20.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="WeaponTypeSection" type="VBoxContainer" parent="Panel/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="WeaponTypeLabel" type="Label" parent="Panel/ScrollContainer/VBoxContainer/WeaponTypeSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "器型选择："
+
+[node name="WeaponTypeGrid" type="GridContainer" parent="Panel/ScrollContainer/VBoxContainer/WeaponTypeSection"]
+layout_mode = 2
+columns = 2
+
+[node name="MainWeaponMelee" type="CheckBox" parent="Panel/ScrollContainer/VBoxContainer/WeaponTypeSection/WeaponTypeGrid"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_weapon_type")
+text = "主武器-近战"
+
+[node name="MainWeaponRanged" type="CheckBox" parent="Panel/ScrollContainer/VBoxContainer/WeaponTypeSection/WeaponTypeGrid"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_weapon_type")
+text = "主武器-远程"
+
+[node name="SubWeaponMelee" type="CheckBox" parent="Panel/ScrollContainer/VBoxContainer/WeaponTypeSection/WeaponTypeGrid"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_weapon_type")
+text = "副武器-近战"
+
+[node name="SubWeaponRanged" type="CheckBox" parent="Panel/ScrollContainer/VBoxContainer/WeaponTypeSection/WeaponTypeGrid"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_weapon_type")
+text = "副武器-远程"
+
+[node name="ArmorHelmet" type="CheckBox" parent="Panel/ScrollContainer/VBoxContainer/WeaponTypeSection/WeaponTypeGrid"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_weapon_type")
+text = "头盔"
+
+[node name="ArmorBody" type="CheckBox" parent="Panel/ScrollContainer/VBoxContainer/WeaponTypeSection/WeaponTypeGrid"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_weapon_type")
+text = "身甲"
+
+[node name="ArmorShoes" type="CheckBox" parent="Panel/ScrollContainer/VBoxContainer/WeaponTypeSection/WeaponTypeGrid"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_weapon_type")
+text = "鞋子"
+
+[node name="Artifact" type="CheckBox" parent="Panel/ScrollContainer/VBoxContainer/WeaponTypeSection/WeaponTypeGrid"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_weapon_type")
+text = "法宝"
+
+[node name="HSeparator1" type="HSeparator" parent="Panel/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="FunctionSection" type="VBoxContainer" parent="Panel/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="FunctionLabel" type="Label" parent="Panel/ScrollContainer/VBoxContainer/FunctionSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "功能选择："
+
+[node name="FunctionGrid" type="GridContainer" parent="Panel/ScrollContainer/VBoxContainer/FunctionSection"]
+layout_mode = 2
+columns = 3
+
+[node name="FunctionAttack" type="CheckBox" parent="Panel/ScrollContainer/VBoxContainer/FunctionSection/FunctionGrid"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_function")
+text = "攻击型"
+
+[node name="FunctionDefense" type="CheckBox" parent="Panel/ScrollContainer/VBoxContainer/FunctionSection/FunctionGrid"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_function")
+text = "防御型"
+
+[node name="FunctionAssist" type="CheckBox" parent="Panel/ScrollContainer/VBoxContainer/FunctionSection/FunctionGrid"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_function")
+text = "辅助型"
+
+[node name="HSeparator2" type="HSeparator" parent="Panel/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="MethodSection" type="VBoxContainer" parent="Panel/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="MethodLabel" type="Label" parent="Panel/ScrollContainer/VBoxContainer/MethodSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "炼制手法（可多选）："
+
+[node name="MethodGrid" type="GridContainer" parent="Panel/ScrollContainer/VBoxContainer/MethodSection"]
+layout_mode = 2
+columns = 3
+
+[node name="MethodSpirit" type="CheckBox" parent="Panel/ScrollContainer/VBoxContainer/MethodSection/MethodGrid"]
+layout_mode = 2
+text = "灵力炼制"
+
+[node name="MethodInner" type="CheckBox" parent="Panel/ScrollContainer/VBoxContainer/MethodSection/MethodGrid"]
+layout_mode = 2
+text = "内力炼制"
+
+[node name="MethodTech" type="CheckBox" parent="Panel/ScrollContainer/VBoxContainer/MethodSection/MethodGrid"]
+layout_mode = 2
+text = "科技炼制"
+
+[node name="ButtonContainer" type="HBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -50.0
+offset_right = 100.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ConfirmButton" type="Button" parent="Panel/ButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "确认选型"
+
+[node name="CancelButton" type="Button" parent="Panel/ButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "取消"
+
+[connection signal="pressed" from="Panel/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="Panel/ButtonContainer/ConfirmButton" to="." method="_on_confirm_button_pressed"]
+[connection signal="pressed" from="Panel/ButtonContainer/CancelButton" to="." method="_on_close_button_pressed"]

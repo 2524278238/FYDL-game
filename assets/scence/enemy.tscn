@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://b2lqbw1uxlpnn"]
+
+[ext_resource type="Script" path="res://script/enemy.gd" id="1_enemy"]
+[ext_resource type="Texture2D" uid="uid://bwxuxildmj4af" path="res://assets/enemys/01.png" id="2_w43f8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(23, 45)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h8o5q"]
+radius = 35.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_au3er"]
+radius = 150.0
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_enemy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_w43f8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+modulate = Color(0.0923971, 0.0923971, 0.0923971, 1)
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = -20.0
+offset_top = -30.0
+offset_right = 20.0
+offset_bottom = -25.0
+value = 100.0
+show_percentage = false
+
+[node name="AttackArea" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+shape = SubResource("CircleShape2D_h8o5q")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_au3er")
+
+[connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

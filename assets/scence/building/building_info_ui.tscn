@@ -1,0 +1,102 @@
+[gd_scene load_steps=2 format=3 uid="uid://byqgad3y50bbh"]
+
+[ext_resource type="Script" path="res://script/building/building_info_ui.gd" id="1_building_info"]
+
+[node name="BuildingInfoUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_building_info")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -175.0
+offset_right = 200.0
+offset_bottom = 175.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "建筑名称"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="TypeLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "类型: 聚居点-村庄"
+
+[node name="OwnerLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "所有者: 无"
+
+[node name="PopulationLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "人口: 0/0"
+
+[node name="AreaLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "区域占用: 0/20"
+
+[node name="WealthLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "财富: 0"
+
+[node name="FoodLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "粮草: 0"
+
+[node name="HSeparator2" type="HSeparator" parent="Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="InternalBuildingsLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "内部建筑:"
+
+[node name="InternalBuildingsList" type="RichTextLabel" parent="Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "• 良田 x1
+• 磨坊 x1 
+• 房屋 x1"
+fit_content = true
+
+[node name="VSeparator" type="VSeparator" parent="Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ButtonContainer" type="HBoxContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="Panel/VBoxContainer/ButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "关闭"
+
+[node name="EnterButton" type="Button" parent="Panel/VBoxContainer/ButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "进入"

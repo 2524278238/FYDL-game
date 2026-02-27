@@ -246,9 +246,32 @@ func get_skill_cooldown_remaining(skill_id: int) -> float:
 	var cooldown_end = skill_cooldowns.get(skill_id, 0.0)
 	return max(0.0, cooldown_end - current_time)
 
-# 取消施法
+# 取消施法 (带资源返还和冷却重置)
 func cancel_casting():
 	if not casting_skill.is_empty():
-		print("取消施法：%s" % casting_skill.template.get("name", ""))
+		var skill_id = casting_skill.skill_id
+		var caster = casting_skill.caster
+		print("施法失败，取消技能：%s" % casting_skill.template.get("name", ""))
+		
+		# 返还资源并重置冷却
+		refund_skill_cost(skill_id, caster)
+		reset_skill_cooldown(skill_id)
+		
 		casting_skill.clear()
-		cast_timer = 0.0 
+		cast_timer = 0.0
+
+# 返还技能消耗
+func refund_skill_cost(skill_id: int, caster: Node):
+	var cost = SkillTemplates.get_skill_cost(skill_id)
+	var cost_type = cost.type
+	var cost_value = cost.value
+	
+	if cost_type != "" and cost_type in GameState.player_data:
+		GameState.player_data[cost_type] += cost_value
+		print("返还 %d 点 %s" % [cost_value, cost_type])
+
+# 重置技能冷却
+func reset_skill_cooldown(skill_id: int):
+	if skill_cooldowns.has(skill_id):
+		skill_cooldowns.erase(skill_id)
+		print("技能 %d 冷却已重置" % skill_id)

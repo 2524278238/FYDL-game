@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bshop8building9scene"]
+
+[ext_resource type="Script" path="res://script/building/shop_building.gd" id="1_shop_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shop"]
+size = Vector2(40, 40)
+
+[node name="ShopBuilding" type="Area2D"]
+script = ExtResource("1_shop_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_shop")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"] 

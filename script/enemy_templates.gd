@@ -34,7 +34,7 @@ var enemy_templates = {
 		'attack_radius': 35.0,   # 攻击半径
 		
 		# 生成相关属性
-		'max_nums': 10,          # 最大数量
+		'max_nums': 5,          # 最大数量
 		'appear_prob': 1,      # 出现概率（每5秒判定一次）
 		
 		# 掉落系统

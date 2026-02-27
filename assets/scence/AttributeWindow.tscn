@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://cwp5x3gtp760"]
+
+[ext_resource type="Script" path="res://script/attribute_window.gd" id="1_script"]
+
+[node name="AttributeWindow" type="Panel"]
+visible = false
+offset_right = 300.0
+offset_bottom = 400.0
+script = ExtResource("1_script")

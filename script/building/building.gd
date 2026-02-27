@@ -422,16 +422,32 @@ func create_internal_building_info_panel(data: Dictionary):
 	function_label.text = function_text
 	function_label.add_theme_color_override("font_color", Color.YELLOW)
 	
+	# 按钮容器
+	var button_container = HBoxContainer.new()
+	button_container.add_theme_constant_override("separation", 10)
+	
 	# 关闭按钮
 	var close_button = Button.new()
 	close_button.text = "关闭"
 	close_button.custom_minimum_size = Vector2(80, 30)
+	close_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	close_button.pressed.connect(_on_internal_building_info_closed.bind(panel_container))
+	
+	button_container.add_child(close_button)
+	
+	# 如果是炼器坊（ID 2005），添加炼制按钮
+	if data.get("id", 0) == 2005:
+		var refinery_button = Button.new()
+		refinery_button.text = "开始炼制"
+		refinery_button.custom_minimum_size = Vector2(80, 30)
+		refinery_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		refinery_button.pressed.connect(self._on_refinery_button_pressed.bind(panel_container))
+		button_container.add_child(refinery_button)
 	
 	vbox.add_child(title_label)
 	vbox.add_child(desc_label)
 	vbox.add_child(function_label)
-	vbox.add_child(close_button)
+	vbox.add_child(button_container)
 	panel.add_child(vbox)
 	panel_container.add_child(panel)
 	
@@ -444,6 +460,27 @@ func create_internal_building_info_panel(data: Dictionary):
 func _on_internal_building_info_closed(panel_container: Control):
 	if is_instance_valid(panel_container):
 		panel_container.queue_free()
+
+# 炼制按钮处理函数
+func _on_refinery_button_pressed(panel_container: Control):
+	print("玩家点击了开始炼制按钮")
+	
+	# 关闭建筑详情面板
+	if is_instance_valid(panel_container):
+		panel_container.queue_free()
+	
+	# 打开炼器UI
+	var refinery_ui_scene = load("res://scence/ui/refinery_ui.tscn")
+	var refinery_ui_instance = refinery_ui_scene.instantiate()
+	refinery_ui_instance.name = "RefineryUI"
+	
+	# 获取主场景的UI层
+	var main_scene = get_tree().get_root().get_node_or_null("MainScene")
+	if main_scene and main_scene.has_node("UI"):
+		main_scene.get_node("UI").add_child(refinery_ui_instance)
+	else:
+		# 如果主场景或UI层找不到，作为备用方案添加到根节点
+		get_tree().get_root().add_child(refinery_ui_instance)
 
 # 处理商店交互事件
 func _on_shop_interaction_requested(shop_data: Dictionary):

@@ -57,8 +57,8 @@ func update_status_bar():
 	
 	# 更新修炼状态显示
 	var cultivation_system = get_node_or_null("/root/CultivationSystem")
-	if cultivation_system:
-		var cultivation_info = cultivation_system.get_cultivation_info()
+	if cultivation_system and player:
+		var cultivation_info = cultivation_system.get_cultivation_info(player)
 		var realm_name = cultivation_info.get("realm", "凡人")
 		var progress_percent = cultivation_info.get("progress", 0.0) * 100
 		var status_text = ""
@@ -75,15 +75,16 @@ func _on_cultivation_button_pressed():
 # 开始修炼按钮点击事件
 func _on_start_cultivation_button_pressed():
 	var cultivation_system = get_node_or_null("/root/CultivationSystem")
-	if not cultivation_system:
-		print("修炼系统未找到")
+	var player = get_tree().get_first_node_in_group("player")
+	if not cultivation_system or not player:
+		print("修炼系统或玩家未找到")
 		return
 	
-	var cultivation_info = cultivation_system.get_cultivation_info()
-	if cultivation_info.is_cultivating:
-		cultivation_system.stop_cultivation()
+	var cultivation_info = cultivation_system.get_cultivation_info(player)
+	if cultivation_info.get("is_cultivating", false):
+		cultivation_system.stop_cultivation(player)
 	else:
-		cultivation_system.start_cultivation()
+		cultivation_system.start_cultivation(player)
 	
 	# 更新按钮文本
 	update_start_button_text()
@@ -95,11 +96,11 @@ func _on_close_button_pressed():
 # 更新修炼信息
 func update_cultivation_info():
 	var cultivation_system = get_node_or_null("/root/CultivationSystem")
-	if not cultivation_system:
+	var player = get_tree().get_first_node_in_group("player")
+	if not cultivation_system or not player:
 		return
 	
-	var cultivation_info = cultivation_system.get_cultivation_info()
-	var player = get_tree().get_first_node_in_group("player")
+	var cultivation_info = cultivation_system.get_cultivation_info(player)
 	
 	# 更新境界信息
 	realm_label.text = "当前境界: %s" % cultivation_info.get("realm", "未知")
@@ -135,18 +136,26 @@ func update_cultivation_info():
 # 更新开始修炼按钮文本
 func update_start_button_text():
 	var cultivation_system = get_node_or_null("/root/CultivationSystem")
-	if not cultivation_system:
+	var player = get_tree().get_first_node_in_group("player")
+	if not cultivation_system or not player:
 		return
 	
-	var cultivation_info = cultivation_system.get_cultivation_info()
-	if cultivation_info.is_cultivating:
+	var cultivation_info = cultivation_system.get_cultivation_info(player)
+	if cultivation_info.get("is_cultivating", false):
 		start_cultivation_button.text = "停止修炼"
 	else:
 		start_cultivation_button.text = "开始修炼"
 
 # 获取下一境界信息
 func get_next_realm_info(cultivation_system) -> Dictionary:
-	var current_realm = cultivation_system.cultivation_data.current_realm
+	var player = get_tree().get_first_node_in_group("player")
+	if not player:
+		return {
+			"name": "未知",
+			"bonus_text": "未知"
+		}
+	
+	var current_realm = player.get_cultivation_data().current_realm
 	var next_realm = current_realm + 1
 	
 	# 检查是否已达到最高境界

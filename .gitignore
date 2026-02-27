@@ -1,8 +1,13 @@
 # Godot 4+ specific ignores
 .godot/
-.import/
-export.cfg
-export_presets.cfg
+/android/
+/ios/
+.fdb_latency
+
+# Godot-specific temporary files
+*.tmp
+*.tscn.tmp
+*.gd.tmp
 
 # Imported translations (automatically generated)
 *.translation
@@ -12,21 +17,22 @@ export_presets.cfg
 data_*/
 mono_crash.*.json
 
-# System specific ignores
+# System specific
 .DS_Store
 Thumbs.db
-desktop.ini
+Desktop.ini
 
-# IDE specific ignores
+# Editor specific
 .vscode/
 .idea/
-*.sln
-*.csproj
-*.unityproj
 .cursor/
 .specstory/
+*.sublime-workspace
 
-# Project specific ignores
+# Build results
+export_presets.cfg
+
+# Game saves
 save/
-*.tmp
-*.log
+assets/save/
+logs/

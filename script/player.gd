@@ -48,6 +48,45 @@ var skill_frame_duration = 0.0625  # 每帧持续时间
 signal health_changed(current_hp: float, max_hp: float)
 signal died()
 
+# 修炼系统接口
+func get_cultivation_data() -> Dictionary:
+	# 数据源现在是 GameState
+	if not GameState.player_data.has("cultivation_data"):
+		# 如果没有，则创建默认值，以防万一
+		GameState.player_data.cultivation_data = {
+			"current_realm": 0, # CultivationRealm.MORTAL
+			"cultivation_progress": 0.0,
+			"total_cultivation_time": 0.0,
+			"is_cultivating": false,
+			"accumulated_consumption": 0.0
+		}
+	return GameState.player_data.cultivation_data
+
+func get_stat(stat_name: String) -> int:
+	return GameState.player_data.get(stat_name, 0)
+
+func apply_attribute_bonus(attribute: String, value: int):
+	GameState.player_data[attribute] += value
+	# 如果更新了生命值，则更新当前生命值和信号
+	if attribute == "HPmax":
+		max_health = GameState.player_data["HPmax"]
+		current_health = max_health # 突破时满血
+		emit_signal("health_changed", current_health, max_health)
+	elif attribute == "HP":
+		current_health = GameState.player_data["HP"]
+		emit_signal("health_changed", current_health, max_health)
+
+func show_feedback(message: String):
+	GameState.show_notification(message)
+
+func is_moving() -> bool:
+	return current_state == State.MOVING
+
+func is_attacking() -> bool:
+	return current_state == State.ATTACKING or \
+		   current_state == State.RANGED_ATTACKING or \
+		   current_state == State.SKILL_ATTACKING
+
 func _ready():
 	# 初始化玩家生命值
 	max_health = GameState.player_data.get("HPmax", 100)
@@ -488,15 +527,29 @@ func calculate_attack_damage() -> float:
 
 # 新的受击函数，使用战斗系统
 func take_damage(amount: float, damage_type: String = "physical"):
-	print("玩家受到攻击，伤害值: %.1f" % amount)
-	
+	if current_health <= 0:
+		return
+
 	# 播放玩家受击音效
 	if AudioManager:
 		AudioManager.play_sfx("player_hurt")
 	else:
 		print("警告: AudioManager 未找到")
-	
-	var is_dead = CombatSystem.take_damage(self, amount, damage_type)
+		
+	# 如果正在修炼，打断它
+	if get_cultivation_data().get("is_cultivating", false):
+		var cultivation_system = get_node_or_null("/root/CultivationSystem")
+		if cultivation_system:
+			cultivation_system.stop_cultivation(self)
+			show_feedback("受到攻击，修炼被打断！")
+
+	# 使用战斗系统计算伤害
+	var final_damage = amount
+	var is_dead = false # 声明 is_dead 变量
+	if damage_type != "true":  #真实伤害无视防御
+		is_dead = CombatSystem.take_damage(self, final_damage, damage_type)
+	else:
+		is_dead = CombatSystem.take_damage(self, final_damage, damage_type)
 	
 	# 更新游戏状态中的生命值（在CombatSystem更新后）
 	GameState.player_data["HP"] = current_health
@@ -706,7 +759,9 @@ func execute_skill_attack(skill_id: int, template: Dictionary):
 	if skill_id == 1003:  # 精准射击
 		execute_precision_shot(skill_id, template)
 		return
-	
+	if skill_id == 1004:  # 地爆天星
+		_execute_dibao_tianxing(template)
+		return
 	# 设置技能攻击状态
 	current_state = State.SKILL_ATTACKING
 	skill_attack_timer = 0.0
@@ -1009,11 +1064,11 @@ func toggle_cultivation():
 		print("修炼系统未找到")
 		return
 	
-	var cultivation_info = cultivation_system.get_cultivation_info()
-	if cultivation_info.is_cultivating:
-		cultivation_system.stop_cultivation()
+	var cultivation_info = cultivation_system.get_cultivation_info(self)
+	if cultivation_info.get("is_cultivating", false):
+		cultivation_system.stop_cultivation(self)
 	else:
-		cultivation_system.start_cultivation()
+		cultivation_system.start_cultivation(self)
 
 # 获取当前位置灵气值（供修炼系统调用）
 func get_current_spiritual_energy() -> int:
@@ -1033,3 +1088,7 @@ func consume_spiritual_energy(amount: int) -> bool:
 		map_node.modify_spiritual_energy_at_position(global_position, -amount)
 		return true
 	return false
+
+
+func _execute_dibao_tianxing(template: Dictionary):
+	DibaoTianxingLogic.execute(self, template)

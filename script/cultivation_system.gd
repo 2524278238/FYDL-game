@@ -35,101 +35,122 @@ var realm_names = {
 	CultivationRealm.FOUNDATION_3: "筑基三层"
 }
 
-# 修炼数据
-var cultivation_data = {
-	"current_realm": CultivationRealm.MORTAL,
-	"cultivation_progress": 0.0,  # 当前境界的修炼进度 (0.0-1.0)
-	"total_cultivation_time": 0.0,  # 总修炼时间
-	"is_cultivating": false,  # 是否正在修炼
-	"cultivation_efficiency": 1.0,  # 修炼效率
-	"accumulated_consumption": 0.0  # 累积的灵气消耗（用于处理小数点消耗）
-}
-
 # 修炼相关常量
 const BASE_CULTIVATION_SPEED = 0.01  # 基础修炼速度
 const SPIRITUAL_ENERGY_CONSUMPTION = 1  # 每秒消耗的灵气
 const MIN_SPIRITUAL_ENERGY_FOR_CULTIVATION = 10  # 修炼所需的最低灵气
 
-func _ready():
-	# 从GameState加载修炼数据
-	load_cultivation_data()
+# 用于追踪所有正在修炼的实体
+var cultivating_entities = {}
 
 func _process(delta):
-	if cultivation_data.is_cultivating:
-		process_cultivation(delta)
+	# 遍历所有正在修炼的实体，并处理他们的修炼过程
+	# 使用 .keys().duplicate() 以避免在迭代时修改字典出错
+	var entity_ids = cultivating_entities.keys()
+	for entity_id in entity_ids:
+		var entity = cultivating_entities.get(entity_id)
+		if is_instance_valid(entity):
+			process_cultivation(delta, entity)
+		else:
+			# 如果实体已失效（例如被销毁），则从列表中移除
+			cultivating_entities.erase(entity_id)
 
-# 开始修炼
-func start_cultivation() -> bool:
-	var player = get_tree().get_first_node_in_group("player")
-	if not player:
-		return false
+# 开始修炼 (接收一个实体作为参数)
+func start_cultivation(entity) -> bool:
+	if not _is_valid_entity(entity): return false
 	
 	# 检查当前位置的灵气
-	var current_spiritual_energy = player.get_current_spiritual_energy()
+	var current_spiritual_energy = entity.get_current_spiritual_energy()
 	if current_spiritual_energy < MIN_SPIRITUAL_ENERGY_FOR_CULTIVATION:
-		GameState.show_notification("此地灵气不足，无法修炼！")
+		entity.show_feedback("此地灵气不足，无法修炼！")
 		return false
 	
-	cultivation_data.is_cultivating = true
-	GameState.show_notification("开始修炼...")
-	print("开始修炼，当前境界：%s" % get_current_realm_name())
+	var entity_id = entity.get_instance_id()
+	if not cultivating_entities.has(entity_id):
+		cultivating_entities[entity_id] = entity
+
+	entity.get_cultivation_data()["is_cultivating"] = true
+	entity.show_feedback("开始修炼...")
+	print("实体 %s 开始修炼，当前境界：%s" % [entity.name, get_realm_name_for_entity(entity)])
 	return true
 
-# 停止修炼
-func stop_cultivation():
-	cultivation_data.is_cultivating = false
-	cultivation_data.accumulated_consumption = 0.0  # 重置累积消耗
-	GameState.show_notification("停止修炼")
-	print("停止修炼")
+# 停止修炼 (接收一个实体作为参数)
+func stop_cultivation(entity):
+	if not _is_valid_entity(entity): return
 
-# 处理修炼过程
-func process_cultivation(delta: float):
-	var player = get_tree().get_first_node_in_group("player")
-	if not player:
-		stop_cultivation()
+	var data = entity.get_cultivation_data()
+	data["is_cultivating"] = false
+	data["accumulated_consumption"] = 0.0
+	
+	var entity_id = entity.get_instance_id()
+	if cultivating_entities.has(entity_id):
+		cultivating_entities.erase(entity_id)
+	
+	entity.show_feedback("停止修炼")
+	print("实体 %s 停止修炼" % entity.name)
+
+# 处理修炼过程 (接收一个实体作为参数)
+func process_cultivation(delta: float, entity):
+	if not _is_valid_entity(entity):
+		stop_cultivation(entity)
 		return
+
+	var data = entity.get_cultivation_data()
+	
+	# --- 打断机制 ---
+	# 1. 检查移动
+	if entity.is_moving():
+		entity.show_feedback("移动打断了修炼！")
+		stop_cultivation(entity)
+		return
+
+	# 2. 检查攻击
+	if entity.is_attacking():
+		entity.show_feedback("攻击打断了修炼！")
+		stop_cultivation(entity)
+		return
+	# ---
 	
 	# 检查灵气是否足够
-	var current_spiritual_energy = player.get_current_spiritual_energy()
+	var current_spiritual_energy = entity.get_current_spiritual_energy()
 	if current_spiritual_energy < MIN_SPIRITUAL_ENERGY_FOR_CULTIVATION:
-		GameState.show_notification("灵气不足，修炼中断！")
-		stop_cultivation()
+		entity.show_feedback("灵气不足，修炼中断！")
+		stop_cultivation(entity)
 		return
 	
 	# 计算修炼效率
-	var efficiency = calculate_cultivation_efficiency(current_spiritual_energy)
+	var efficiency = calculate_cultivation_efficiency(entity, current_spiritual_energy)
 	
-	# 计算境界修正系数（境界越高，修炼越困难）
-	var realm_modifier = calculate_realm_modifier()
+	# 计算境界修正系数
+	var realm_modifier = calculate_realm_modifier(data.current_realm)
 	
-	# 增加修炼进度（应用境界递减）
+	# 增加修炼进度
 	var progress_gain = BASE_CULTIVATION_SPEED * efficiency * realm_modifier * delta
-	cultivation_data.cultivation_progress += progress_gain
-	cultivation_data.total_cultivation_time += delta
+	data.cultivation_progress += progress_gain
+	data.total_cultivation_time += delta
 	
     # 累积灵气消耗
 	var consumption_this_frame = SPIRITUAL_ENERGY_CONSUMPTION * delta * efficiency
-	cultivation_data.accumulated_consumption += consumption_this_frame
+	data.accumulated_consumption += consumption_this_frame
 	
 	# 当累积消耗达到1点或以上时，实际消耗灵气
-	var consumption_to_apply = int(cultivation_data.accumulated_consumption)
+	var consumption_to_apply = int(data.accumulated_consumption)
 	if consumption_to_apply > 0:
-		var consumed = player.consume_spiritual_energy(consumption_to_apply)
+		var consumed = entity.consume_spiritual_energy(consumption_to_apply)
 		if consumed:
-			cultivation_data.accumulated_consumption -= consumption_to_apply
-			# print("修炼消耗灵气: %d 点，剩余累积: %.2f，境界修正: %.2f" % [consumption_to_apply, cultivation_data.accumulated_consumption, realm_modifier])
+			data.accumulated_consumption -= consumption_to_apply
 		else:
-			GameState.show_notification("灵气不足，修炼中断！")
-			stop_cultivation()
+			entity.show_feedback("灵气不足，修炼中断！")
+			stop_cultivation(entity)
 			return
 
 	# 检查是否可以突破
-	if cultivation_data.cultivation_progress >= 1.0:
-		attempt_breakthrough()
+	if data.cultivation_progress >= 1.0:
+		attempt_breakthrough(entity)
 
-# 计算修炼效率
-func calculate_cultivation_efficiency(spiritual_energy: int) -> float:
-	var player_sta = GameState.player_data.get("Sta", 1)  # 根骨属性
+# 计算修炼效率 (接收一个实体作为参数)
+func calculate_cultivation_efficiency(entity, spiritual_energy: int) -> float:
+	var player_sta = entity.get_stat("Sta")
 	
 	# 基础效率基于根骨
 	var base_efficiency = 0.5 + (player_sta * 0.1)
@@ -149,9 +170,9 @@ func calculate_cultivation_efficiency(spiritual_energy: int) -> float:
 	
 	return base_efficiency * energy_bonus
 
-# 计算境界修正系数
-func calculate_realm_modifier() -> float:
-	var current_realm = cultivation_data.current_realm
+# 计算境界修正系数 (接收境界作为参数)
+func calculate_realm_modifier(realm: CultivationRealm) -> float:
+	var current_realm = realm
 	
 	# 境界递减公式：每提升一个境界，修炼速度递减
 	# 凡人境界：1.0（基础速度）
@@ -182,30 +203,31 @@ func calculate_realm_modifier() -> float:
 			var level = current_realm - CultivationRealm.MORTAL
 			return max(0.1, 1.0 / (1.0 + level * 0.3))  # 最低不低于0.1
 
-# 尝试突破
-func attempt_breakthrough():
-	var current_realm = cultivation_data.current_realm
+# 尝试突破 (接收一个实体作为参数)
+func attempt_breakthrough(entity):
+	var data = entity.get_cultivation_data()
+	var current_realm = data.current_realm
 	var next_realm = current_realm + 1
 	
 	# 检查是否已达到最高境界
 	if next_realm >= CultivationRealm.size():
-		GameState.show_notification("已达到当前版本最高境界！")
-		cultivation_data.cultivation_progress = 1.0
+		entity.show_feedback("已达到当前版本最高境界！")
+		data.cultivation_progress = 1.0
 		return
 	
 	# 突破成功
-	cultivation_data.current_realm = next_realm
-	cultivation_data.cultivation_progress = 0.0
+	data.current_realm = next_realm
+	data.cultivation_progress = 0.0
 	
 	var realm_name = get_realm_name(next_realm)
-	GameState.show_notification("突破成功！晋升至%s" % realm_name)
-	print("突破成功！当前境界：%s" % realm_name)
+	entity.show_feedback("突破成功！晋升至%s" % realm_name)
+	print("实体 %s 突破成功！当前境界：%s" % [entity.name, realm_name])
 	
 	# 提升属性
-	apply_realm_bonus(next_realm)
+	apply_realm_bonus(entity, next_realm)
 
-# 应用境界奖励
-func apply_realm_bonus(realm: CultivationRealm):
+# 应用境界奖励 (接收一个实体作为参数)
+func apply_realm_bonus(entity, realm: CultivationRealm):
 	var bonus_ll = 0  # 灵力上限奖励
 	var bonus_hp = 0  # 生命上限奖励
 	
@@ -227,44 +249,47 @@ func apply_realm_bonus(realm: CultivationRealm):
 			bonus_hp = 10 + (level * 10)
 	
 	# 应用奖励
-	GameState.player_data["LLmax"] += bonus_ll
-	GameState.player_data["LL"] += bonus_ll
-	GameState.player_data["HPmax"] += bonus_hp
-	GameState.player_data["HP"] += bonus_hp
+	entity.apply_attribute_bonus("LLmax", bonus_ll)
+	entity.apply_attribute_bonus("LL", bonus_ll)
+	entity.apply_attribute_bonus("HPmax", bonus_hp)
+	entity.apply_attribute_bonus("HP", bonus_hp)
 	
-	print("境界奖励：灵力上限 +%d，生命上限 +%d" % [bonus_ll, bonus_hp])
-
-# 获取当前境界名称
-func get_current_realm_name() -> String:
-	return get_realm_name(cultivation_data.current_realm)
+	print("实体 %s 境界奖励：灵力上限 +%d，生命上限 +%d" % [entity.name, bonus_ll, bonus_hp])
 
 # 获取境界名称
 func get_realm_name(realm: CultivationRealm) -> String:
 	return realm_names.get(realm, "未知境界")
 
-# 获取修炼信息
-func get_cultivation_info() -> Dictionary:
-	var realm_modifier = calculate_realm_modifier()
+# 获取修炼信息 (接收一个实体作为参数)
+func get_cultivation_info(entity) -> Dictionary:
+	if not _is_valid_entity(entity): return {}
+
+	var data = entity.get_cultivation_data()
+	var realm_modifier = calculate_realm_modifier(data.current_realm)
 	return {
-		"realm": get_current_realm_name(),
-		"progress": cultivation_data.cultivation_progress,
-		"is_cultivating": cultivation_data.is_cultivating,
-		"total_time": cultivation_data.total_cultivation_time,
+		"realm": get_realm_name(data.current_realm),
+		"progress": data.cultivation_progress,
+		"is_cultivating": data.is_cultivating,
+		"total_time": data.total_cultivation_time,
 		"realm_modifier": realm_modifier,
 		"speed_percentage": int(realm_modifier * 100)
 	}
 
-# 保存修炼数据
-func save_cultivation_data():
-	GameState.player_data["cultivation_data"] = cultivation_data.duplicate()
+func get_realm_name_for_entity(entity) -> String:
+	if not _is_valid_entity(entity): return "未知境界"
+	var data = entity.get_cultivation_data()
+	return get_realm_name(data.current_realm)
 
-# 加载修炼数据
-func load_cultivation_data():
-	if GameState.player_data.has("cultivation_data"):
-		var saved_data = GameState.player_data["cultivation_data"]
-		for key in saved_data.keys():
-			if cultivation_data.has(key):
-				cultivation_data[key] = saved_data[key]
-		print("修炼数据加载完成，当前境界：%s" % get_current_realm_name())
-	else:
-		print("未找到修炼数据，使用默认设置") 
+# 辅助函数，用于检查实体是否有效并实现了必要的接口
+func _is_valid_entity(entity) -> bool:
+	if not is_instance_valid(entity): return false
+	var required_methods = [
+		"get_cultivation_data", "get_current_spiritual_energy", "consume_spiritual_energy",
+		"get_stat", "apply_attribute_bonus", "show_feedback",
+		"is_moving", "is_attacking"
+	]
+	for method in required_methods:
+		if not entity.has_method(method):
+			printerr("CultivationSystem Error: 实体 %s 缺少必要的方法: %s" % [entity.name, method])
+			return false
+	return true 

@@ -603,11 +603,22 @@ size_flags_vertical = 3
 text = "这里是建筑的详细描述..."
 fit_content = true
 
-[node name="CloseButton" type="Button" parent="UI/InternalBuildingInfo/VBox"]
+[node name="ButtonContainer" type="HBoxContainer" parent="UI/InternalBuildingInfo/VBox"]
 layout_mode = 2
 size_flags_horizontal = 4
+
+[node name="CloseButton" type="Button" parent="UI/InternalBuildingInfo/VBox/ButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "关闭"
+
+[node name="RefineryButton" type="Button" parent="UI/InternalBuildingInfo/VBox/ButtonContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "开始炼制"
 
 [node name="ShopUI" parent="UI" instance=ExtResource("19_shop_ui")]
 
-[connection signal="pressed" from="UI/InternalBuildingInfo/VBox/CloseButton" to="." method="_on_internal_building_info_closed"]
+[connection signal="pressed" from="UI/InternalBuildingInfo/VBox/ButtonContainer/CloseButton" to="." method="_on_internal_building_info_closed"]
+[connection signal="pressed" from="UI/InternalBuildingInfo/VBox/ButtonContainer/RefineryButton" to="." method="_on_refinery_button_pressed"]

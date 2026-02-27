@@ -35,19 +35,33 @@ var item_templates = {
 	},
 	1003: {
 		"id": 1003,
-		"category": "材料",
+		"category": "炼器材料",
 		"image_path": "res://assets/items/水晶.png",
 		"name": "水晶",
 		"description": "纯净的魔法水晶，可用于制作装备或法术道具。",
-		"value": 25 # 灵石价值
+		"value": 25, # 灵石价值
+		"material_properties": {
+			"蕴能": 20,
+			"通灵": 15,
+			"稳定": 10,
+			"坚硬": 5,
+			"水": 10
+		}
 	},
 	1004: {
 		"id": 1004,
-		"category": "材料",
+		"category": "炼器材料",
 		"image_path": "res://assets/items/陨铁.png",
 		"name": "陨铁",
 		"description": "从天而降的神秘金属，是锻造高级武器的珍贵材料。",
-		"value": 80 # 灵石价值
+		"value": 80, # 灵石价值
+		"material_properties": {
+			"坚硬": 30,
+			"锋锐": 25,
+			"蕴能": 10,
+			"稳定": 30,
+			"金": 15
+		}
 	},
 	1010: {
 		"id": 1010,
@@ -85,7 +99,7 @@ var item_templates = {
 	1005: {
 		"id": 1005,
 		"category": "消耗品",
-		"image_path": "res://assets/items/水晶.png",  # 临时使用水晶图片
+		"image_path": "res://assets/items/灵力药水.png",  # 临时使用水晶图片
 		"name": "灵力药水",
 		"description": "恢复灵力的神奇药水。",
 		"value": 20, # 灵石价值
@@ -100,7 +114,7 @@ var item_templates = {
 	1006: {
 		"id": 1006,
 		"category": "消耗品",
-		"image_path": "res://assets/items/陨铁.png",  # 临时使用陨铁图片
+		"image_path": "res://assets/items/力量药水.png",  # 临时使用陨铁图片
 		"name": "力量药剂",
 		"description": "暂时大幅提升攻击力的药剂。",
 		"value": 35, # 灵石价值
@@ -115,7 +129,7 @@ var item_templates = {
 	1007: {
 		"id": 1007,
 		"category": "消耗品",
-		"image_path": "res://assets/items/水晶.png",  # 临时使用水晶图片
+		"image_path": "res://assets/items/永久体质丹.png",  # 临时使用水晶图片
 		"name": "永久体质丹",
 		"description": "永久增加生命上限的珍贵丹药。",
 		"value": 200, # 灵石价值
@@ -154,6 +168,19 @@ var item_templates = {
 			"range": 300,         # 射程（像素）
 			"bullet_speed": 400,  # 子弹速度（像素/秒）
 			"bj": 8              # 暴击率 +8%
+		}
+	},
+	2003: {
+		"id": 2003,
+		"category": "装备-法宝",
+		"image_path": "res://assets/items/地爆天星.png",
+		"name": "地爆天星",
+		"description": "传闻中足以毁灭城池的禁术法宝，引动岩与土的力量。",
+		"value": 5000,
+		"grants_skill": 1004, # 装备时授予的技能ID
+		"attributes": {
+			"神通": 100, # 假设一个法宝伤害的属性
+			"范围": 50
 		}
 	},
 	3001: {

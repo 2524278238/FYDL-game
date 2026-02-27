@@ -82,8 +82,47 @@ var npc_data: Dictionary = {
 		'walk_up': "res://assets/player/人物向上走/",
 		'walk_left': "res://assets/player/人物向左走/",
 		'walk_right': "res://assets/player/人物向右走/"
+	},
+	'cultivation_data': {
+		"current_realm": 0, # CultivationRealm.MORTAL
+		"cultivation_progress": 0.0,
+		"total_cultivation_time": 0.0,
+		"is_cultivating": false,
+		"accumulated_consumption": 0.0
 	}
 }
+
+# 修炼系统接口
+func get_cultivation_data() -> Dictionary:
+	return npc_data.cultivation_data
+
+func get_current_spiritual_energy() -> int:
+	var map_node = get_node_or_null("/root/MainScene/TileMapLayer")
+	if not map_node: return 0
+	return map_node.get_spiritual_energy_at_position(global_position)
+
+func consume_spiritual_energy(amount: int) -> bool:
+	var map_node = get_node_or_null("/root/MainScene/TileMapLayer")
+	if not map_node: return false
+	
+	var current_energy = get_current_spiritual_energy()
+	if current_energy >= amount:
+		map_node.modify_spiritual_energy_at_position(global_position, -amount)
+		return true
+	return false
+
+func get_stat(stat_name: String) -> int:
+	return npc_data.get(stat_name, 0)
+
+func apply_attribute_bonus(attribute: String, value: int):
+	npc_data[attribute] += value
+	# 如果NPC将来有独立的生命值变量，也需要在这里更新
+	if attribute == "HP":
+		npc_data['HP'] = min(npc_data['HP'], npc_data['HPmax'])
+
+func show_feedback(message: String):
+	# NPC的反馈可以显示在头顶，或打印到控制台
+	print("NPC %s: %s" % [self.name, message])
 
 # 计时器
 var perception_timer: float = 0.0  # 环境感知计时器
@@ -115,7 +154,7 @@ var weapon_pivot: Node2D
 var weapon_sprite: Sprite2D
 var weapon_area: Area2D
 var weapon_collision: CollisionShape2D
-var is_attacking: bool = false
+var _is_attacking_flag: bool = false
 
 func _init(npc_name: String = "NPC", personality: Dictionary = {}) -> void:
 	npc_data['npc_name'] = npc_name
@@ -335,7 +374,20 @@ func generate_actions(perception: Dictionary) -> Array:
 				"CAUTIOUSNESS": 1     # 谨慎的NPC不太愿意冒险收集物品
 			}
 		})
-	print(perception)
+	
+	# 如果完全没有威胁，可以考虑修炼
+	if perception["threats"].size() == 0:
+		actions.append({
+			"name": "cultivate",
+			"base_score": 6.0,  # 和平时期，修炼是很有吸引力的选择
+			"trait_modifiers": {
+				"AGGRESSIVENESS": 2,# 好战分子更喜欢惹是生非
+				"CAUTIOUSNESS": 3,    # 谨慎的人喜欢在安全时提升自己
+				"LAWFULNESS": 2       # 守序的人倾向于有规律的修炼
+			}
+		})
+
+	#print(perception)
 	return actions
 
 func execute_action(action: Dictionary) -> void:
@@ -358,6 +410,16 @@ func execute_action(action: Dictionary) -> void:
 		"collect":
 			print("%s 选择收集物品，当前位置: %s" % [npc_data['npc_name'], position])
 			collect_nearest_item()
+		"cultivate":
+			print("%s 选择在当前位置修炼" % npc_data['npc_name'])
+			# 停止移动以开始修炼
+			npc_data['is_moving'] = false
+			velocity = Vector2.ZERO
+			update_animation("idle", "down")
+			
+			var cultivation_system = get_node_or_null("/root/CultivationSystem")
+			if cultivation_system:
+				cultivation_system.start_cultivation(self)
 
 func attack_nearest_enemy() -> void:
 	if npc_data['detected_enemies'].size() == 0:
@@ -542,7 +604,7 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	# 如果正在攻击，处理攻击逻辑
-	if is_attacking:
+	if _is_attacking_flag:
 		handle_melee_attack(delta)
 		return
 	
@@ -681,19 +743,28 @@ func set_health(new_hp: float):
 
 # 受击函数
 func take_damage(amount: float, damage_type: String = "physical"):
+	# 如果正在修炼，打断它
+	if npc_data.cultivation_data.get("is_cultivating", false):
+		var cultivation_system = get_node_or_null("/root/CultivationSystem")
+		if cultivation_system:
+			cultivation_system.stop_cultivation(self)
+			show_feedback("受到攻击，修炼被打断！")
+
 	# 使用战斗系统计算伤害
-	var combat_system = get_node_or_null("/root/CombatSystem")
-	if combat_system:
-		var is_dead = combat_system.take_damage(self, amount, damage_type)
-		if is_dead:
-			print("%s 死亡了" % [npc_data['npc_name']])
-			queue_free()
-	else:
-		# 简单的伤害计算
-		npc_data['HP'] = max(0, npc_data['HP'] - amount)
-		if npc_data['HP'] <= 0:
-			print("%s 死亡了" % [npc_data['npc_name']])
-			queue_free()
+	var final_damage = amount
+	if damage_type != "true":
+		var combat_system = get_node_or_null("/root/CombatSystem")
+		if combat_system:
+			var is_dead = combat_system.take_damage(self, amount, damage_type)
+			if is_dead:
+				print("%s 死亡了" % [npc_data['npc_name']])
+				queue_free()
+		else:
+			# 简单的伤害计算
+			npc_data['HP'] = max(0, npc_data['HP'] - amount)
+			if npc_data['HP'] <= 0:
+				print("%s 死亡了" % [npc_data['npc_name']])
+				queue_free()
 
 func generate_random_patrol_point() -> Vector2:
 	# 在当前位置100范围内生成随机点
@@ -865,9 +936,9 @@ func attack_target(target):
 			pass
 
 func start_melee_attack(target):
-	if is_attacking:
+	if _is_attacking_flag:
 		return
-	is_attacking = true
+	_is_attacking_flag = true
 	attack_timer = 0.0
 	attacked_enemies.clear()
 	weapon_sprite.visible = true
@@ -893,7 +964,7 @@ func setup_weapon_attack(target):
 	weapon_pivot.scale = Vector2.ONE
 
 func handle_melee_attack(delta):
-	if not is_attacking:
+	if not _is_attacking_flag:
 		return
 	attack_timer += delta
 	var progress = attack_timer / attack_duration
@@ -937,7 +1008,7 @@ func get_attack_end_angle() -> float:
 			return 135
 
 func end_melee_attack():
-	is_attacking = false
+	_is_attacking_flag = false
 	weapon_sprite.visible = false
 	weapon_area.monitoring = false
 	attacked_enemies.clear()
@@ -968,3 +1039,10 @@ func _on_npc_weapon_hit(body):
 	
 	print("%s 对敌人 %s 造成 %.1f 点伤害" % [npc_data['npc_name'], body.name, damage])
 	body.take_damage(damage, "physical") 
+
+func is_moving() -> bool:
+	# 检查速度向量的长度是否大于一个很小的值，以避免浮点数精度问题
+	return velocity.length() > 0.1
+
+func is_attacking() -> bool:
+	return _is_attacking_flag 

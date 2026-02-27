@@ -51,7 +51,6 @@ func _ready():
 func print_npc_stats():
 	for npc in npcs:
 		print("\n=== %s 的属性 ===" % npc.npc_name)
-		
 		# 打印基础属性
 		print("\n基础属性：")
 		print("- 膂力: %d" % npc.npc_data['Str'])
